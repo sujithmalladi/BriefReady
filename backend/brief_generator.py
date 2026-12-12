@@ -43,7 +43,7 @@ def generate_brief(
     ])
 
     for item in unclear:
-        lines.append(f"- {item.requirement}")
+        lines.append(f"- {item.requirement}: To be confirmed")
 
     lines.extend([
         "",
@@ -51,7 +51,7 @@ def generate_brief(
     ])
 
     for item in missing:
-        lines.append(f"- {item.requirement}")
+        lines.append(f"- {item.requirement}: To be confirmed")
 
     lines.extend([
         "",

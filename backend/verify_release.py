@@ -241,6 +241,28 @@ class BriefReadyTests(unittest.TestCase):
         )
 
 
+    def test_round2_unresolved_labels_and_budget_guard(self):
+        result = self.create_analysis()
+        for item in result["report"]["requirements"]:
+            if item["status"] in ("Missing", "Unclear"):
+                self.assertIn(item["requirement"] + ": To be confirmed", result["brief"])
+        url = "/clarify/" + result["session_id"]
+        rejected = client.post(url, json={
+            "question_id": "Q-budget",
+            "answer": "Use a pre-built theme and minimal custom coding.",
+            "approved": True,
+        })
+        self.assertEqual(rejected.status_code, 400)
+        current = client.get("/session/" + result["session_id"]).json()
+        self.assertEqual(current["report"], result["report"])
+        accepted = client.post(url, json={
+            "question_id": "Q-budget", "answer": "Maximum budget is INR 25,000.",
+            "approved": True,
+        })
+        self.assertEqual(accepted.status_code, 200)
+        self.assertIn("- Maximum budget is INR 25,000.", accepted.json()["brief"])
+        self.assertNotIn("Maximum budget is INR 25,000.: To be confirmed", accepted.json()["brief"])
+
     def test_05_manual_evidence(self):
 
         result = self.create_analysis(manual=True)

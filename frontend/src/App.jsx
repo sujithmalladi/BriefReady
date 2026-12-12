@@ -310,6 +310,17 @@ function Heading({ title, description, children }) {
 }
 
 
+function OriginalRequestPreview({ text }) {
+  return (
+    <details className={`${PANEL} br-original-preview`}>
+      <summary>Original client request</summary>
+      <p className="br-muted mt-3">Read-only original wording. Review it before approving answers or editing the brief.</p>
+      <div className="br-source mt-3">{text}</div>
+    </details>
+  )
+}
+
+
 function HighlightedText({ text, requirement }) {
   const chars = Array.from(text)
 
@@ -484,7 +495,7 @@ function exportSnapshot(result, brief, briefStale, checkedTasks, capturedAt, ses
   const requirements = (status) => report.requirements
     .filter(item => item.status === status)
     .map(item => ({
-      title: `${item.id} — ${item.requirement}`,
+      title: `${item.id} — ${item.requirement}${status === 'Confirmed' ? '' : ': To be confirmed'}`,
       fields: fields([
         ['Category', item.category],
         ['Evidence source', item.evidence ? (item.evidence_source === 'client_answer' ? 'Approved client answer' : 'Original request') : null],
@@ -2704,6 +2715,8 @@ function App() {
 
             <div className="br-page">
 
+              <OriginalRequestPreview text={result.original_text} />
+
 
               <section className={PANEL} aria-label="Clarification progress">
                 <Heading
@@ -3059,6 +3072,8 @@ function App() {
           {page === 'brief' && (
 
             <div className="br-page">
+
+              <OriginalRequestPreview text={result.original_text} />
 
 
               <section className={PANEL}>

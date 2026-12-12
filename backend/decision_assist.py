@@ -624,6 +624,13 @@ def generate_answer_suggestions(
 
             continue
 
+        # The fixed maximum-budget question must ask the client for a
+        # monetary ceiling rather than proposing unrelated implementation work.
+        # These are advisory placeholders, not actual agreed amounts.
+        if normalise_question(question) == "what is your maximum project budget":
+            if "[amount]" not in description.casefold() or "[currency]" not in description.casefold():
+                continue
+
         # Remove duplicate answer descriptions.
 
         key = normalise_question(description)

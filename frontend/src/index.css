@@ -2822,3 +2822,21 @@ input[type="checkbox"] {
   .br-global-settings-button { width: 39px; min-height: 42px; }
   .br-global-settings-dialog { padding: 20px; }
 }
+
+
+/* Round 2 correction: read-only source preview, collapsed by default. */
+.br-original-preview summary {
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.br-original-preview summary:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.br-original-preview .br-source {
+  max-height: 240px;
+  overflow: auto;
+}

@@ -1,3 +1,5 @@
+import re
+
 from schemas import (
     ScopeReport,
     ClarificationInput,
@@ -72,6 +74,25 @@ def apply_clarification(
             "Multiple questions refer to this "
             "requirement. Manual review is needed."
         )
+
+    # Narrow Round 2 guard for the fixed maximum-budget question only.
+    # This checks monetary format, not semantic correctness of arbitrary answers.
+    if (
+        target.category == "budget"
+        and question.question.strip().casefold().rstrip("?")
+        == "what is your maximum project budget"
+    ):
+        currency = r"(?:\b(?:INR|USD|EUR|GBP|AUD|CAD|AED|JPY|Rs\.?|rupees?|dollars?|euros?|pounds?)\b|[₹$€£¥])"
+        amount = r"\d+(?:,\d+)*(?:\.\d+)?(?:\s*(?:lakh|lakhs|crore|crores|thousand|million|k)\b)?"
+        if not re.search(
+            rf"(?:{currency}\s*{amount}|{amount}\s*{currency})",
+            answer, re.IGNORECASE
+        ):
+            raise ValueError(
+                "Enter the actual maximum budget with an amount and currency "
+                "(for example, INR 25,000). Leave the question unresolved "
+                "if the client has not decided."
+            )
 
     # Preserve the original report.
     updated_report = report.model_copy(
