@@ -144,8 +144,10 @@ RULES:
 10. Never invent the client's final budget,
     deadline or other confirmed decisions.
 
-11. For budget questions, use editable
-    placeholders such as [amount] and [currency].
+11. For budget questions, use the exact editable placeholders
+     [amount] and [currency]. Never substitute sample monetary values
+     or currency names. Do not propose new features, quantities,
+     design packages, or implementation changes in a budget answer.
 
 12. For deadline questions, use editable
     placeholders such as [target date].
@@ -545,6 +547,41 @@ def normalise_question(text):
 # CLARIFYLOOP - GENERATE AI ANSWER SUGGESTIONS
 # =====================================================
 
+def maximum_budget_suggestions():
+    """Predefined advisory templates: no provider call or invented price."""
+    options = [
+        (
+            "Fixed budget ceiling",
+            "My maximum project budget is [amount] [currency] for the agreed project scope.",
+            "Sets a clear spending limit for the agreed work.",
+            "Unexpected expenses must be handled within that limit or separately agreed."
+        ),
+        (
+            "Budget with contingency",
+            "My maximum project budget is [amount] [currency], including a contingency allowance for unexpected expenses.",
+            "Reserves part of the budget for unforeseen costs.",
+            "Less of the total budget is available for the initial work."
+        )
+    ]
+    return SuggestionResult(
+        explanation=(
+            "These are predefined budgeting templates, not AI price estimates. "
+            "Choose an approach and replace [amount] and [currency] with the "
+            "client's actual spending limit before approval."
+        ),
+        options=[
+            AnswerOption(
+                title=title,
+                description=description,
+                advantage=advantage,
+                tradeoff=tradeoff,
+                suggested_answer=description
+            )
+            for title, description, advantage, tradeoff in options
+        ]
+    )
+
+
 def generate_answer_suggestions(
     original_text,
     question,
@@ -562,6 +599,11 @@ def generate_answer_suggestions(
         raise ValueError(
             "A clarification question is required."
         )
+
+    # Only the fixed maximum-budget question uses deterministic templates.
+    # All other questions retain existing AI generation and provider fallback.
+    if normalise_question(question) == "what is your maximum project budget":
+        return maximum_budget_suggestions()
 
     context = {
 
@@ -623,13 +665,6 @@ def generate_answer_suggestions(
         if len(description) > 3000:
 
             continue
-
-        # The fixed maximum-budget question must ask the client for a
-        # monetary ceiling rather than proposing unrelated implementation work.
-        # These are advisory placeholders, not actual agreed amounts.
-        if normalise_question(question) == "what is your maximum project budget":
-            if "[amount]" not in description.casefold() or "[currency]" not in description.casefold():
-                continue
 
         # Remove duplicate answer descriptions.
 
