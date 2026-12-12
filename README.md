@@ -15,6 +15,8 @@ AI-powered requirements intelligence that transforms vague client requests into 
 
 **Team TechTitans · TryHackingMe Hackathon 2026**
 
+**Tested application release:** [`v1.0.2-round2`](https://github.com/sujithmalladi/BriefReady/tree/v1.0.2-round2) · commit `5465e0c` · 79 backend regression tests passed
+
 </div>
 
 ## Contents
@@ -28,6 +30,10 @@ A client request can sound clear while leaving important decisions unresolved. D
 BriefReady helps clients and development teams identify these gaps before implementation. It combines structured AI extraction with rule-based verification, domain-aware scope checks and explicit human approval. The result is an actionable project brief, with traceability to the original client request and subsequent approved clarifications.
 
 BriefReady is a decision-support tool, not an autonomous contract or requirements approval system.
+
+### Round 2 reliability corrections
+
+The tested release uses Groq (`openai/gpt-oss-20b`) as primary and Gemini (`gemini-3.5-flash-lite`) as fallback. The previous Gemini 3.8 Flash configuration returned HTTP 503 even for a simple prompt; the replacement passed local extraction, contextual gap and simulated-Groq-failure tests. If both providers fail, extraction can fall back to rules and other decisions can be clarified manually. The fixed maximum-budget question now uses two deterministic editable templates rather than invented AI estimates. Common non-answers, unfilled standard placeholders and unrecognised or invalid date formats for the fixed delivery/launch question are rejected before approval. These are limited deterministic checks, not complete semantic verification.
 
 ## Try the application
 
@@ -150,9 +156,16 @@ For the standard maximum-budget question, provide a concrete amount and currency
 
 *Budget without a currency is rejected, leaving the question unresolved.*
 
-![Budget suggestion unavailable](docs/screenshots/budget-suggestions.png)
+<details>
+<summary>Historical budget suggestion failure — before v1.0.2</summary>
 
-*Budget-specific AI suggestions were unavailable in the observed run; the team reports that suggestions work for other questions. Manual clarification remains available. The cause has not been established from logs.*
+![Earlier budget suggestion failure](docs/screenshots/budget-suggestions.png)
+
+*Earlier capture: generated options were rejected when they lacked the required literal placeholders. Subsequent direct tests reproduced this mismatch. This screenshot is historical, not the current behaviour.*
+
+</details>
+
+In v1.0.2, the fixed maximum-budget question provides two predefined options: a fixed budget ceiling and a budget including contingency. Both use `[amount] [currency]` and make no provider call to generate the templates. Other questions retain optional AI assistance. Replace placeholders before approval. Common non-answers such as `idk lol` and `not sure` are rejected. For the fixed delivery/launch question, enter a recognisable date or duration (for example, `31 January 2027` or `Within 3 weeks`); invalid calendar dates such as `31 February 2027` are rejected. Leave undecided questions unresolved.
 
 <details>
 <summary>Clarification history — actual approval test and current validation limitation</summary>
@@ -216,7 +229,7 @@ For the standard maximum-budget question, provide a concrete amount and currency
 | --- | --- | --- |
 | **EvidenceGuard** | Establish traceability | Checks extracted quotations against the original request, identifies ambiguous statements and excludes unsupported extractions from actionable scope. |
 | **ScopeRadar** | Discover unresolved decisions | Uses domain templates and optional AI-assisted contextual questions to identify missing decisions, priorities and critical blockers. |
-| **ClarifyLoop** | Resolve uncertainty | Offers optional AI-generated answer suggestions with advantages and trade-offs. A user must provide or edit and explicitly approve the actual clarification before it updates the requirements. |
+| **ClarifyLoop** | Resolve uncertainty | Offers optional AI-generated answer suggestions with advantages and trade-offs, plus deterministic editable templates for the fixed maximum-budget question. A user must provide or edit and explicitly approve the actual clarification before it updates the requirements. |
 
 ### Additional implemented features
 
@@ -255,7 +268,7 @@ flowchart TD
     F --> X[PDF / Markdown / TXT]
 ```
 
-The diagram is a logical overview. Optional contextual gap detection and answer suggestions also use the protected provider layer. AI-generated suggestions are not automatically approved requirements.
+The diagram is a logical overview. Optional contextual gap detection and AI-generated answer suggestions also use the protected provider layer. The fixed maximum-budget templates do not require an AI generation request. AI-generated suggestions are not automatically approved requirements.
 
 ### Requirement lifecycle
 
@@ -295,11 +308,11 @@ For example, 6 confirmed, 1 unclear and 5 missing tracked requirements produce 5
 | --- | --- |
 | Frontend | React, Vite, Tailwind CSS, custom CSS and SVG |
 | Backend | Python, FastAPI, Uvicorn, Pydantic |
-| AI providers | Groq (`openai/gpt-oss-20b` by default), Google Gemini fallback (configured `gemini-3.8-flash`, team-confirmed; reliability issues remain) |
+| AI providers | Groq (`openai/gpt-oss-20b` by default), Google Gemini fallback (`gemini-3.5-flash-lite`, locally tested) |
 | Verification | Exact quotation matching, conservative ambiguity handling and domain-based rules |
 | State | Temporary in-memory backend sessions; no database required |
 | Deployment | Vercel frontend, Render backend, GitHub source control |
-| Testing | Python unittest and release checks, Node test runner, ESLint and Vite build |
+| Testing | Python unittest and pytest (79 selected backend regression tests), Node test runner, ESLint and Vite build |
 
 ## Repository structure
 
@@ -371,7 +384,7 @@ AI_PRIMARY_PROVIDER=groq
 GROQ_API_KEY=your_groq_api_key_here
 GROQ_MODEL=openai/gpt-oss-20b
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=your_available_gemini_model
+GEMINI_MODEL=gemini-3.5-flash-lite
 AI_REQUESTS_PER_MINUTE=10
 AI_REQUESTS_PER_DAY=200
 GROQ_REQUESTS_PER_MINUTE=15
@@ -461,8 +474,7 @@ From `backend/`, with the virtual environment active:
 
 ```cmd
 python -m pip check
-python -m unittest test_evidence_recovery test_contextual_scope test_quota_protection -v
-python verify_release.py
+python -m unittest -v verify_release test_evidence_recovery test_contextual_scope test_quota_protection test_round2_corrections
 ```
 
 From `frontend/`:
@@ -473,7 +485,35 @@ npm run lint
 npm run build
 ```
 
-Some standalone provider tests may make real external AI requests. Use those selectively and with your own credentials. The commands above are intended for regression and release verification; review the scripts before running against a quota-limited account.
+### Verified backend regression results
+
+| Suite | Passed |
+| --- | ---: |
+| Core backend and integration (`verify_release`) | 27/27 |
+| Evidence recovery | 17/17 |
+| Contextual scope | 9/9 |
+| Quota protection | 14/14 |
+| Round 2 corrections | 12/12 |
+| **Total** | **79/79** |
+
+The team's local unittest log recorded 79 passing tests in 1.132 seconds. The team also confirmed pytest collection and execution of the same selected suite. This is a test-run duration, not live AI latency. Provider-failure warnings during mocked tests are expected.
+
+Optional pytest reproduction (install pytest in the development environment if needed):
+
+```cmd
+python -m pip install pytest
+python -m pytest --collect-only -q verify_release.py test_evidence_recovery.py test_contextual_scope.py test_quota_protection.py test_round2_corrections.py test_gemini.py test_pipeline.py
+python -m pytest -q verify_release.py test_evidence_recovery.py test_contextual_scope.py test_quota_protection.py test_round2_corrections.py test_gemini.py test_pipeline.py
+```
+
+The two standalone live scripts now have guarded entry points; importing them during collection does not call providers. Run `python test_gemini.py` or `python test_pipeline.py` only when deliberately testing live connectivity with your own credentials. They are not counted as additional offline tests. The 79-test result covers the named suite, not every possible test file in the repository.
+
+### Provider and production checks
+
+- The old Gemini model returned HTTP 503 (high demand) after successful metadata retrieval. The API key and model ID were recognised.
+- Gemini 3.5 Flash-Lite successfully returned structured extraction and contextual gaps; live Gemini calls also succeeded when Groq extraction and decision assistance were deliberately made to fail locally.
+- Offline regression tests cover rule-only analysis and graceful decision-assistance failure. Provider availability remains variable; these checks are not an uptime guarantee.
+- The Render dashboard showed commit `5465e0c` live; the team subsequently updated the Gemini model and reported successful live application checks for analysis, budget templates, approval validation, other suggestions and brief/PDF exports. These are team checks, not an independent production fallback audit.
 
 Manual acceptance checks cover analysis, evidence inspection, contextual gaps, suggestion caching, approval, score updates, exports, navigation, responsiveness and public frontend/backend connectivity. The team reported successful local and deployed application testing. This README does not claim an independently measured extraction accuracy or a benchmark score.
 
@@ -484,15 +524,33 @@ Manual acceptance checks cover analysis, evidence inspection, contextual gaps, s
 - Request-size limits, application-wide rate limits, provider-request limits and restricted AI concurrency reduce excessive usage. Optional per-client limiting is disabled in the initial proxy-based deployment configuration.
 - Application counters, caches and sessions are in memory. Restarts, redeployments, inactivity expiry or session eviction may clear them; the demo is not permanent project storage. Export reports before leaving.
 - Provider token quotas and service availability can still limit AI operation. The application supports rule-only analysis or manual clarification when AI functionality cannot run.
-- Exact evidence matching is not semantic entailment. AI can omit requirements, misunderstand context or suggest unsuitable options. The standard maximum-budget question has a basic amount/currency check. Human approval records a decision but does not guarantee that the answer resolves the selected question; check answer relevance and concrete values before approving. Review evidence and all proposed decisions.
+- Exact evidence matching is not semantic entailment. AI can omit requirements, misunderstand context or suggest unsuitable options. The standard maximum-budget question has a basic amount/currency check, and the standard delivery/launch question checks common date/duration formats. Common non-answers and standard unfilled placeholders are rejected. Human approval records a decision but does not guarantee that the answer resolves the selected question; check answer relevance and concrete values before approving. Review evidence and all proposed decisions.
 - Completeness is based on tracked requirements, not a calibrated risk score. Domain templates do not cover every possible project decision.
 - No authentication is required for the demo; it is not designed for confidential multi-user project management.
 
 ## Post-build feedback
 
-Nine form responses (4 freelancers, 4 students and 1 developer) were collected after deployment. Six would use BriefReady for a real project (66.7%), two said maybe (22.2%) and one said no (11.1%). Mean ratings out of 5: navigation 3.89, status clarity 4.11, EvidenceGuard 4.11, ScopeRadar 4.11, ClarifyLoop 4.00 and brief usefulness 4.00. Overall mean: 4.04/5 across 54 ratings. All nine responses, including a uniformly negative response, are included. This small self-reported sample is exploratory, not a controlled benchmark.
+Nine form responses (4 freelancers, 4 students and 1 developer) were collected after deployment. All nine responses, including a uniformly negative response, are included. This small self-reported sample is exploratory, not a controlled benchmark or a new evaluation of v1.0.2.
 
-Feedback highlights first-time guidance, visual consistency, mobile layout, clearer editing/approval, context-aware questions, improved exports and client collaboration. Round 3 will address these through guided onboarding, interactive labelled previews, streamlined interface and copy, better source/assumption distinctions, customizable templates and export discovery. Shareable client links, project management, versions, change tracking and approvals require appropriate privacy and persistent-state design and may extend beyond the round. Two additional respondents requested a separate sample-demo workspace and supporting-document uploads (PDF, DOCX, XLSX, Markdown and images). Round 3 will assess these requests, including safe file processing and source traceability; full document support may extend beyond the round. Budget-specific suggestions and a replacement Gemini fallback will be evaluated, not assumed fixed.
+| Evaluation parameter | Mean / 5 | Median / 5 |
+| --- | ---: | ---: |
+| Navigation | 3.89 | 4 |
+| Classification clarity | 4.11 | 4 |
+| EvidenceGuard usefulness | 4.11 | 4 |
+| ScopeRadar question relevance | 4.11 | 5 |
+| ClarifyLoop usefulness | 4.00 | 4 |
+| Project brief usefulness | 4.00 | 4 |
+| **Overall (54 ratings)** | **4.04** | **4** |
+
+| Willingness to use for a real project | Count | Share |
+| --- | ---: | ---: |
+| Yes | 6 | 66.67% |
+| Maybe | 2 | 22.22% |
+| No | 1 | 11.11% |
+
+ScopeRadar has the highest median and navigation has the lowest mean. The results support further exploration of onboarding and workflow clarity, not a claim of broad market validation.
+
+Feedback highlights first-time guidance, visual consistency, mobile layout, clearer editing/approval, context-aware questions, improved exports and client collaboration. Round 3 will address these through guided onboarding, interactive labelled previews, streamlined interface and copy, better source/assumption distinctions, customizable templates and export discovery. Shareable client links, project management, versions, change tracking and approvals require appropriate privacy and persistent-state design and may extend beyond the round. Two additional respondents requested a separate sample-demo workspace and supporting-document uploads (PDF, DOCX, XLSX, Markdown and images). Round 3 will assess these requests, including safe file processing and source traceability; full document support may extend beyond the round. The v1.0.2 corrections address the observed budget-template failure and replace the previously unreliable Gemini configuration; ongoing provider reliability and broader answer relevance remain evaluation priorities.
 
 ## Round 3 roadmap — proposed, not implemented
 
@@ -506,10 +564,14 @@ A proposed evaluation benchmark will use labeled synthetic client requests to co
 
 ## Team TechTitans
 
-- Malladi Sujith Babu — leadership, architecture, AI integration and system integration.
-- Rajesh Kumar Reddy Kasireddy — frontend, UI/UX and responsive design.
-- S T Yeshwanth — backend APIs, session management and security.
-- Akkala Vijay Kiran Reddy — evidence verification, scope analysis, testing and deployment.
+| Member | Agreed contribution area | Associated modules |
+| --- | --- | --- |
+| Malladi Sujith Babu (leader) | Architecture, structured AI extraction, provider integration and system integration | `ai_engine.py`, `decision_assist.py`, `schemas.py` |
+| Rajesh Kumar Reddy Kasireddy | Frontend, navigation, responsive UI/UX and export interface | `App.jsx`, `index.css`, `api.js` |
+| S T Yeshwanth | Backend APIs, sessions, security and clarification workflow | `main.py`, `security.py`, `clarify_loop.py` |
+| Akkala Vijay Kiran Reddy | Evidence verification, contextual scope analysis, regression testing and deployment | `evidence_guard.py`, `scope_radar.py`, `verify_release.py` |
+
+These are responsibility areas and related modules, not claims of exclusive file authorship.
 
 Developed for the TryHackingMe Hackathon 2026.
 
