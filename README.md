@@ -135,23 +135,31 @@ ScopeRadar combines domain templates with optional contextual AI gap detection. 
 
 ![ClarifyLoop pending questions and progress](docs/screenshots/clarifyloop.png)
 
-*Figure 7. ClarifyLoop before approval: 11 questions pending, with priority and criticality indicators. Select a question to open its answer panel.*
+*Figure 7. Updated ClarifyLoop before approval: 11 questions pending, with an expandable read-only original client request above the progress panel.*
 
-1. Open **ClarifyLoop** and select an item in **Pending questions**. Read the question, its reason and priority.
+1. Open **ClarifyLoop** and select an item in **Pending questions**. Read the question, its reason and priority. Expand **Original client request** to review the source without switching tabs.
 2. For AI-assisted sessions, optionally select **Generate AI suggestions** under **Explore possible answers**. Compare the options, advantages and trade-offs. Cached suggestions may be reused until the report context changes.
 3. Use a suitable option as a draft or type your own answer in **Client answer**. Replace any placeholders with the actual client's decision. Suggestions are not approved automatically.
 4. Tick **Human approval required** only after confirming the answer is accurate and represents the client's decision.
 5. Select **Approve and update brief** to apply the answer, or **Approve & next** to apply it and move to the next pending question. The final question offers **Approve & finish**. Previous/Next navigation alone does not approve an answer.
 6. Check the updated **Clarification history** and return to Overview to review the new requirement counts and completeness. If AI suggestions fail, you can still enter an actual answer manually.
 
-For a fictional demo, a budget question might be answered with `The maximum project budget is INR 50000.` Only approve that answer if it is the agreed decision for the sample project; do not submit it for an unrelated question.
+For the standard maximum-budget question, provide a concrete amount and currency. In the corrected demonstration, `my maximum budget is 25000` was rejected and `my maximum budget is 25000 rupees` was accepted after explicit approval. The format check is not full semantic validation.
+
+![Budget format validation](docs/screenshots/budget-validation.png)
+
+*Budget without a currency is rejected, leaving the question unresolved.*
+
+![Budget suggestion unavailable](docs/screenshots/budget-suggestions.png)
+
+*Budget-specific AI suggestions were unavailable in the observed run; the team reports that suggestions work for other questions. Manual clarification remains available. The cause has not been established from logs.*
 
 <details>
 <summary>Clarification history — actual approval test and current validation limitation</summary>
 
 ![Clarification history with a recorded human-approved answer](docs/screenshots/clarification-history.png)
 
-*Figure 8. The approval test records the previous status and the approved answer, then selects the next question. In this capture, the test answer describes implementation rather than stating a budget. It demonstrates the approval/history mechanism but is not a valid budget clarification. Round 2 relies on the reviewer to verify answer relevance; the application does not guarantee semantic validity.*
+*Figure 8. The corrected approval test records the previous Missing budget decision and the human-approved answer of 25,000 rupees. Round 2 includes a basic monetary-format check, not full semantic validation.*
 
 </details>
 
@@ -159,9 +167,9 @@ For a fictional demo, a budget question might be answered with `The maximum proj
 
 ![Project brief editor and export controls](docs/screenshots/project-brief.png)
 
-*Figure 9. The generated brief and Copy, TXT, Markdown and Save as PDF controls. This capture follows the approval test shown in Figure 8; its 33.33% completeness reflects the recorded status change, not independent verification that the budget was resolved correctly.*
+*Figure 9. Updated brief with the expandable original request and Copy, TXT, Markdown and Save as PDF controls. The valid budget answer is confirmed and completeness rises to 33.33%.*
 
-1. Open **Project brief** to review the generated document, including confirmed requirements, unresolved decisions, questions and approved clarifications.
+1. Open **Project brief** to review the generated document, including confirmed requirements, unresolved decisions, questions and approved clarifications. Unclear and Missing entries explicitly say **To be confirmed**. Expand the read-only original request for reference.
 2. Edit the text as necessary. Text edits do not independently verify requirements or change the underlying analysis. Use **Restore generated brief** to return to the generated version. If the report changes after custom edits, review any stale-brief warning.
 3. Select **Copy**, **TXT**, **Markdown** or **Save as PDF**. TXT saves the editable brief; Markdown and PDF include the analysis snapshot, evidence, outstanding questions, approved history and checklist.
 4. For PDF, select **Save as PDF** in the browser print dialog and save the document. The report uses a light print layout with Indigo section headings. Browser print settings can affect margins and headers/footers.
@@ -287,7 +295,7 @@ For example, 6 confirmed, 1 unclear and 5 missing tracked requirements produce 5
 | --- | --- |
 | Frontend | React, Vite, Tailwind CSS, custom CSS and SVG |
 | Backend | Python, FastAPI, Uvicorn, Pydantic |
-| AI providers | Groq (`openai/gpt-oss-20b` by default), Google Gemini fallback |
+| AI providers | Groq (`openai/gpt-oss-20b` by default), Google Gemini fallback (configured `gemini-3.8-flash`, team-confirmed; reliability issues remain) |
 | Verification | Exact quotation matching, conservative ambiguity handling and domain-based rules |
 | State | Temporary in-memory backend sessions; no database required |
 | Deployment | Vercel frontend, Render backend, GitHub source control |
@@ -476,9 +484,15 @@ Manual acceptance checks cover analysis, evidence inspection, contextual gaps, s
 - Request-size limits, application-wide rate limits, provider-request limits and restricted AI concurrency reduce excessive usage. Optional per-client limiting is disabled in the initial proxy-based deployment configuration.
 - Application counters, caches and sessions are in memory. Restarts, redeployments, inactivity expiry or session eviction may clear them; the demo is not permanent project storage. Export reports before leaving.
 - Provider token quotas and service availability can still limit AI operation. The application supports rule-only analysis or manual clarification when AI functionality cannot run.
-- Exact evidence matching is not semantic entailment. AI can omit requirements, misunderstand context or suggest unsuitable options. Human approval records a decision but does not guarantee that the answer resolves the selected question; check answer relevance and concrete values before approving. Review evidence and all proposed decisions.
+- Exact evidence matching is not semantic entailment. AI can omit requirements, misunderstand context or suggest unsuitable options. The standard maximum-budget question has a basic amount/currency check. Human approval records a decision but does not guarantee that the answer resolves the selected question; check answer relevance and concrete values before approving. Review evidence and all proposed decisions.
 - Completeness is based on tracked requirements, not a calibrated risk score. Domain templates do not cover every possible project decision.
 - No authentication is required for the demo; it is not designed for confidential multi-user project management.
+
+## Post-build feedback
+
+Nine form responses (4 freelancers, 4 students and 1 developer) were collected after deployment. Six would use BriefReady for a real project (66.7%), two said maybe (22.2%) and one said no (11.1%). Mean ratings out of 5: navigation 3.89, status clarity 4.11, EvidenceGuard 4.11, ScopeRadar 4.11, ClarifyLoop 4.00 and brief usefulness 4.00. Overall mean: 4.04/5 across 54 ratings. All nine responses, including a uniformly negative response, are included. This small self-reported sample is exploratory, not a controlled benchmark.
+
+Feedback highlights first-time guidance, visual consistency, mobile layout, clearer editing/approval, context-aware questions, improved exports and client collaboration. Round 3 will address these through guided onboarding, interactive labelled previews, streamlined interface and copy, better source/assumption distinctions, customizable templates and export discovery. Shareable client links, project management, versions, change tracking and approvals require appropriate privacy and persistent-state design and may extend beyond the round. Two additional respondents requested a separate sample-demo workspace and supporting-document uploads (PDF, DOCX, XLSX, Markdown and images). Round 3 will assess these requests, including safe file processing and source traceability; full document support may extend beyond the round. Budget-specific suggestions and a replacement Gemini fallback will be evaluated, not assumed fixed.
 
 ## Round 3 roadmap — proposed, not implemented
 
@@ -492,10 +506,10 @@ A proposed evaluation benchmark will use labeled synthetic client requests to co
 
 ## Team TechTitans
 
-- Malladi Sujith Babu
-- Kasireddy Rajesh Kumar Reddy
-- S T Yeshwanth
-- Akkala Vijay Kiran Reddy
+- Malladi Sujith Babu — leadership, architecture, AI integration and system integration.
+- Rajesh Kumar Reddy Kasireddy — frontend, UI/UX and responsive design.
+- S T Yeshwanth — backend APIs, session management and security.
+- Akkala Vijay Kiran Reddy — evidence verification, scope analysis, testing and deployment.
 
 Developed for the TryHackingMe Hackathon 2026.
 
