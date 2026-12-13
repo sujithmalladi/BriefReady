@@ -4,6 +4,7 @@ No live provider requests are made.
 """
 import os
 import unittest
+from datetime import date
 from unittest.mock import patch
 
 import decision_assist as d
@@ -32,6 +33,12 @@ def approve(report, answer, approved=True):
 
 
 class Round2CorrectionsTests(unittest.TestCase):
+    def setUp(self):
+        # Fix the business date so date tests remain reproducible in future years.
+        clock = patch("clarify_loop._deadline_today", return_value=date(2026, 12, 13))
+        clock.start()
+        self.addCleanup(clock.stop)
+
     def assert_rejected(self, category, question, answer):
         report = make_report(category, question)
         before = report.model_dump()
@@ -95,6 +102,55 @@ class Round2CorrectionsTests(unittest.TestCase):
                 result = approve(make_report("deadline", DEADLINE), answer)
                 self.assertEqual(result.requirements[0].status, "Confirmed")
                 self.assertEqual(result.completeness_score, 100.0)
+
+    def test_past_explicit_deadline_dates_rejected(self):
+        for answer in ("11-12-2026", "11/12/2026", "2026-12-11",
+                       "2026/12/11", "11 December 2026", "December 11, 2026",
+                       "Deliver by 12th December 2026"):
+            with self.subTest(answer=answer):
+                report = make_report("deadline", DEADLINE)
+                before = report.model_dump()
+                with self.assertRaisesRegex(ValueError, "cannot be in the past"):
+                    approve(report, answer)
+                self.assertEqual(report.model_dump(), before)
+
+    def test_today_and_future_deadlines_accepted(self):
+        for answer in ("13-12-2026", "2026-12-13", "13 December 2026",
+                       "14-12-2026", "31 December 2026", "today", "tomorrow"):
+            with self.subTest(answer=answer):
+                result = approve(make_report("deadline", DEADLINE), answer)
+                self.assertEqual(result.requirements[0].status, "Confirmed")
+                self.assertEqual(result.completeness_score, 100.0)
+
+    def test_past_month_year_rejected_current_month_allowed(self):
+        for answer in ("November 2026", "December 2025"):
+            with self.subTest(answer=answer):
+                self.assert_rejected("deadline", DEADLINE, answer)
+        for answer in ("December 2026", "January 2027"):
+            with self.subTest(answer=answer):
+                self.assertEqual(approve(make_report("deadline", DEADLINE), answer).confirmed_count, 1)
+
+    def test_yearless_date_uses_current_year(self):
+        self.assert_rejected("deadline", DEADLINE, "11 December")
+        self.assert_rejected("deadline", DEADLINE, "15 January")
+        for answer in ("13 December", "December 31", "15 January 2027"):
+            with self.subTest(answer=answer):
+                self.assertEqual(approve(make_report("deadline", DEADLINE), answer).confirmed_count, 1)
+
+    def test_past_relative_deadlines_rejected(self):
+        for answer in ("yesterday", "3 weeks ago", "last Friday", "this Friday", "last month"):
+            with self.subTest(answer=answer):
+                self.assert_rejected("deadline", DEADLINE, answer)
+        for answer in ("next Friday", "this Sunday", "within 3 weeks"):
+            with self.subTest(answer=answer):
+                self.assertEqual(approve(make_report("deadline", DEADLINE), answer).confirmed_count, 1)
+
+    def test_past_date_cannot_be_hidden_by_future_date_or_duration(self):
+        for answer in ("31 December 2026 or 11 December 2026",
+                       "Within 3 weeks, by 11-12-2026",
+                       "31 December 2026 or 31 February 2027"):
+            with self.subTest(answer=answer):
+                self.assert_rejected("deadline", DEADLINE, answer)
 
     def test_common_non_answers_rejected_for_other_questions(self):
         for answer in ("I don't know", "TBD", "not decided", "???", "qwerty"):

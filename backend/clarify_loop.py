@@ -1,5 +1,5 @@
 import re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 from schemas import (
     ScopeReport,
@@ -42,44 +42,91 @@ _MONTHS = {
 _MONTH_PATTERN = "(?:" + "|".join(sorted(_MONTHS, key=len, reverse=True)) + ")"
 
 
-def _valid_calendar_date(year, month, day):
+# Use a consistent India business date locally and on the overseas server.
+# A fixed UTC+05:30 offset avoids adding a timezone database dependency.
+_DEADLINE_TIMEZONE = timezone(timedelta(hours=5, minutes=30))
+_PAST_DEADLINE = (
+    "The project deadline cannot be in the past. Enter today's date, "
+    "a future date or a valid delivery duration."
+)
+_INVALID_DEADLINE = (
+    "Enter a valid delivery date or duration (for example, "
+    "a future date in DD-MM-YYYY format or within 3 weeks). "
+    "Leave the question unresolved if the client has not decided."
+)
+
+
+def _deadline_today():
+    return datetime.now(_DEADLINE_TIMEZONE).date()
+
+
+def _check_calendar_date(year, month, day, today):
     try:
-        date(int(year), int(month), int(day))
-        return True
+        candidate = date(int(year), int(month), int(day))
     except ValueError:
-        return False
+        raise ValueError(_INVALID_DEADLINE) from None
+    if candidate < today:
+        raise ValueError(_PAST_DEADLINE)
 
 
-def _has_deadline_format(answer):
-    """Recognise common date/duration formats, not arbitrary date semantics."""
+def _validate_deadline(answer):
+    """Check common date/duration formats and reject recognised past dates.
+
+    This is a narrow format/chronology guard, not semantic interpretation.
+    Day/month without a year is checked against the current calendar year;
+    the client must specify a year for a deadline in a later year.
+    """
     text = answer.casefold()
-    # Explicit year-first dates or Indian day-first numeric dates.
+    today = _deadline_today()
+    date_spans = []
+    # Validate all recognised full dates, not only the first one.
     for match in re.finditer(r"\b(\d{4})([-/])(\d{1,2})\2(\d{1,2})\b", text):
         year, _, month, day = match.groups()
-        return _valid_calendar_date(year, month, day)
+        _check_calendar_date(year, month, day, today)
+        date_spans.append(match.span())
     for match in re.finditer(r"\b(\d{1,2})([-/])(\d{1,2})\2(\d{4})\b", text):
         day, _, month, year = match.groups()
-        return _valid_calendar_date(year, month, day)
-    # Day-month and month-day with optional ordinal and year. Without a
-    # year, use a leap year for format checking only; do not infer a year.
+        _check_calendar_date(year, month, day, today)
+        date_spans.append(match.span())
     day_first = rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MONTH_PATTERN})(?:[\s,]+(\d{{4}}))?\b"
     month_first = rf"\b({_MONTH_PATTERN})\s+(\d{{1,2}})(?:st|nd|rd|th)?(?:[\s,]+(\d{{4}}))?\b"
-    for match in re.finditer(day_first, text):
-        day, month, year = match.groups()
-        return _valid_calendar_date(year or 2000, _MONTHS[month], day)
-    for match in re.finditer(month_first, text):
-        month, day, year = match.groups()
-        return _valid_calendar_date(year or 2000, _MONTHS[month], day)
-    # Positive durations, including a few common spelled-out numbers.
+    for pattern, day_first_order in ((day_first, True), (month_first, False)):
+        for match in re.finditer(pattern, text):
+            # Do not re-interpret a month/year inside a full date.
+            if any(match.start() < end and match.end() > start for start, end in date_spans):
+                continue
+            first, second, year = match.groups()
+            day, month = (first, second) if day_first_order else (second, first)
+            _check_calendar_date(year or today.year, _MONTHS[month], day, today)
+            date_spans.append(match.span())
+
+    # A month/year target is not expired until that month has ended.
+    for match in re.finditer(rf"\b({_MONTH_PATTERN})\s+([1-9]\d{{3}})\b", text):
+        if any(match.start() < end and match.end() > start for start, end in date_spans):
+            continue
+        month, year = match.groups()
+        if (int(year), _MONTHS[month]) < (today.year, today.month):
+            raise ValueError(_PAST_DEADLINE)
+        date_spans.append(match.span())
+
+    # Reject common explicitly past relative expressions before accepting
+    # a duration such as "3 weeks" or a relative day such as "today".
+    weekdays = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+    weekday_pattern = "|".join(weekdays)
+    if re.search(rf"\b(?:yesterday|ago|last (?:{weekday_pattern}|week|month|year))\b", text):
+        raise ValueError(_PAST_DEADLINE)
+    # Interpret "this Friday" within the current Monday-Sunday week.
+    for match in re.finditer(rf"\bthis ({weekday_pattern})\b", text):
+        if weekdays.index(match.group(1)) < today.weekday():
+            raise ValueError(_PAST_DEADLINE)
+    if date_spans:
+        return
     duration = r"(?<![\w.\-])(?:[1-9]\d*|one|two|three|four|five|six|seven|eight|nine|ten|a|an)\s+(?:business\s+|working\s+|calendar\s+)?(?:hours?|days?|weeks?|months?|years?)\b"
     if re.search(duration, text):
-        return True
-    # Explicit relative days or weekdays, and an explicit month/year target.
-    if re.search(r"\b(?:today|tomorrow|next (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|this (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b", text):
-        return True
-    if re.search(rf"\b{_MONTH_PATTERN}\s+[1-9]\d{{3}}\b", text):
-        return True
-    return False
+        return
+    if re.search(rf"\b(?:today|tomorrow|(?:next|this) (?:{weekday_pattern}))\b", text):
+        return
+    raise ValueError(_INVALID_DEADLINE)
 
 
 def apply_clarification(
@@ -170,13 +217,8 @@ def apply_clarification(
     if (
         target.category == "deadline"
         and _normalise(question.question) == "what is your expected delivery or launch date"
-        and not _has_deadline_format(answer)
     ):
-        raise ValueError(
-            "Enter a specific delivery date or duration (for example, "
-            "31 January 2027 or within 3 weeks). Leave the question unresolved "
-            "if the client has not decided."
-        )
+        _validate_deadline(answer)
 
     # Narrow Round 2 guard for the fixed maximum-budget question only.
     # This checks monetary format, not semantic correctness of arbitrary answers.
