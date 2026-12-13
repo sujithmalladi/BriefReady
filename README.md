@@ -15,7 +15,7 @@ AI-powered requirements intelligence that transforms vague client requests into 
 
 **Team TechTitans · TryHackingMe Hackathon 2026**
 
-**Verified implementation:** [`09cda1c`](https://github.com/sujithmalladi/BriefReady/commit/09cda1c) on `main` · 85 backend + 12 frontend tests passed
+**Final release:** [`v1.0.3-round2`](https://github.com/sujithmalladi/BriefReady/tree/v1.0.3-round2) · `646b40f` · 97 automated tests passed
 
 
 </div>
@@ -365,10 +365,10 @@ These commands use Windows Command Prompt, matching the team's development envir
 ```cmd
 git clone https://github.com/sujithmalladi/BriefReady.git
 cd BriefReady
-git checkout --detach 09cda1c
+git checkout --detach v1.0.3-round2
 ```
 
-This pins the verified implementation used for the reported test results.
+This checks out the final Round 2 release. Detached HEAD is normal when checking out a tag.
 
 ### 2. Start the backend
 
@@ -504,7 +504,7 @@ npm run build
 | Round 2 corrections, including past-date validation | 18/18 |
 | **Total** | **85/85** |
 
-We verified a fresh clone of commit `09cda1c` using a fresh virtual environment and `npm ci`:
+We verified the application from a fresh clone using a fresh virtual environment and `npm ci`:
 
 | Check | Result |
 | --- | --- |
@@ -518,7 +518,7 @@ We verified a fresh clone of commit `09cda1c` using a fresh virtual environment 
 | npm audit | 0 reported vulnerabilities |
 | Final Git working tree | Clean |
 
-Evidence: [fresh-clone verification transcript](docs/fresh-clone-verification.txt). These are team-run verification results. Test execution times are not live AI latency. Subsequent documentation-only commits do not change the tested implementation. Provider-failure warnings during mocked tests are expected.
+Evidence: [fresh-clone verification transcript](docs/fresh-clone-verification.txt). These are team-run verification results. Test execution times are not live AI latency. The transcript records the actual tested implementation commit `09cda1c`; the final release tag includes the submission documentation. These results are not a separate rerun of the tagged documentation commit. Provider-failure warnings during mocked tests are expected.
 
 Optional pytest reproduction (install pytest in the development environment if needed):
 
@@ -535,7 +535,7 @@ The two standalone live scripts now have guarded entry points; importing them du
 - The old Gemini model returned HTTP 503 (high demand) after successful metadata retrieval. The API key and model ID were recognised.
 - Gemini 3.5 Flash-Lite successfully returned structured extraction and contextual gaps; live Gemini calls also succeeded when Groq extraction and decision assistance were deliberately made to fail locally.
 - Offline regression tests cover rule-only analysis and graceful decision-assistance failure. Provider availability remains variable; these checks are not an uptime guarantee.
-- The team reported successful live application checks for analysis, budget templates, approval validation, other suggestions and brief/PDF exports. The team confirmed deployment of `09cda1c` on Render and successful live past-date validation. These are team checks, not an independent production fallback audit.
+- The team reported successful live application checks for analysis, budget templates, approval validation, other suggestions and brief/PDF exports. The team confirmed deployment of the corrected backend on Render and successful live past-date validation. These are team checks, not an independent production fallback audit.
 
 Manual acceptance checks cover analysis, evidence inspection, contextual gaps, suggestion caching, approval, score updates, exports, navigation, responsiveness and public frontend/backend connectivity. The team reported successful local and deployed application testing. This README does not claim an independently measured extraction accuracy or a benchmark score.
 
