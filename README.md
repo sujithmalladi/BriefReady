@@ -15,7 +15,8 @@ AI-powered requirements intelligence that transforms vague client requests into 
 
 **Team TechTitans · TryHackingMe Hackathon 2026**
 
-**Tested application release:** [`v1.0.2-round2`](https://github.com/sujithmalladi/BriefReady/tree/v1.0.2-round2) · commit `5465e0c` · 79 backend regression tests passed
+**Verified implementation:** [`09cda1c`](https://github.com/sujithmalladi/BriefReady/commit/09cda1c) on `main` · 85 backend + 12 frontend tests passed
+
 
 </div>
 
@@ -33,7 +34,7 @@ BriefReady is a decision-support tool, not an autonomous contract or requirement
 
 ### Round 2 reliability corrections
 
-The tested release uses Groq (`openai/gpt-oss-20b`) as primary and Gemini (`gemini-3.5-flash-lite`) as fallback. The previous Gemini 3.8 Flash configuration returned HTTP 503 even for a simple prompt; the replacement passed local extraction, contextual gap and simulated-Groq-failure tests. If both providers fail, extraction can fall back to rules and other decisions can be clarified manually. The fixed maximum-budget question now uses two deterministic editable templates rather than invented AI estimates. Common non-answers, unfilled standard placeholders and unrecognised or invalid date formats for the fixed delivery/launch question are rejected before approval. These are limited deterministic checks, not complete semantic verification.
+The tested release uses Groq (`openai/gpt-oss-20b`) as primary and Gemini (`gemini-3.5-flash-lite`) as fallback. The previous Gemini 3.8 Flash configuration returned HTTP 503 even for a simple prompt; the replacement passed local extraction, contextual gap and simulated-Groq-failure tests. If both providers fail, extraction can fall back to rules and other decisions can be clarified manually. The fixed maximum-budget question now uses two deterministic editable templates rather than invented AI estimates. Common non-answers, unfilled standard placeholders and unrecognised or invalid date formats for the fixed delivery/launch question are rejected before approval. Deadline validation also rejects recognised past dates and common past-relative expressions, using the current date in IST (UTC+05:30). These are limited deterministic checks, not complete semantic verification.
 
 ## Try the application
 
@@ -157,7 +158,7 @@ For the standard maximum-budget question, provide a concrete amount and currency
 *Budget without a currency is rejected, leaving the question unresolved.*
 
 <details>
-<summary>Historical budget suggestion failure — before v1.0.2</summary>
+<summary>Historical budget suggestion failure — development example</summary>
 
 ![Earlier budget suggestion failure](docs/screenshots/budget-suggestions.png)
 
@@ -165,7 +166,9 @@ For the standard maximum-budget question, provide a concrete amount and currency
 
 </details>
 
-In v1.0.2, the fixed maximum-budget question provides two predefined options: a fixed budget ceiling and a budget including contingency. Both use `[amount] [currency]` and make no provider call to generate the templates. Other questions retain optional AI assistance. Replace placeholders before approval. Common non-answers such as `idk lol` and `not sure` are rejected. For the fixed delivery/launch question, enter a recognisable date or duration (for example, `31 January 2027` or `Within 3 weeks`); invalid calendar dates such as `31 February 2027` are rejected. Leave undecided questions unresolved.
+The fixed maximum-budget question provides two predefined options: a fixed budget ceiling and a budget including contingency. Both use `[amount] [currency]` and make no provider call to generate the templates. Other questions retain optional AI assistance. Replace placeholders before approval. Common non-answers such as `idk lol` and `not sure` are rejected. For the fixed delivery/launch question, enter a recognisable date or duration (for example, `31 January 2027` or `Within 3 weeks`); invalid calendar dates such as `31 February 2027` are rejected. Leave undecided questions unresolved.
+
+Deadline validation rejects recognised dates before today, expired month/year targets and common past-relative expressions such as `Yesterday` and `3 weeks ago`. Today and future dates, as well as positive delivery durations, remain valid. Dates without a year use the current calendar year in IST. Rejected answers leave the requirement, history and completeness unchanged. This is not general natural-language date interpretation.
 
 <details>
 <summary>Clarification history — actual approval test and current validation limitation</summary>
@@ -312,7 +315,7 @@ For example, 6 confirmed, 1 unclear and 5 missing tracked requirements produce 5
 | Verification | Exact quotation matching, conservative ambiguity handling and domain-based rules |
 | State | Temporary in-memory backend sessions; no database required |
 | Deployment | Vercel frontend, Render backend, GitHub source control |
-| Testing | Python unittest and pytest (79 selected backend regression tests), Node test runner, ESLint and Vite build |
+| Testing | Python unittest and pytest (85 selected backend regression tests), Node test runner, ESLint and Vite build |
 
 ## Repository structure
 
@@ -362,7 +365,10 @@ These commands use Windows Command Prompt, matching the team's development envir
 ```cmd
 git clone https://github.com/sujithmalladi/BriefReady.git
 cd BriefReady
+git checkout --detach 09cda1c
 ```
+
+This pins the verified implementation used for the reported test results.
 
 ### 2. Start the backend
 
@@ -374,6 +380,8 @@ python -m pip install -r requirements.txt
 copy .env.example .env
 notepad .env
 ```
+
+On macOS/Linux, use `python3 -m venv .venv`, `source .venv/bin/activate` and `cp .env.example .env`; use your preferred editor instead of Notepad.
 
 Enter your own provider credentials and valid model names. The `.env.example` template is public; `.env` is private and must not be committed. For AI-assisted mode, configure at least one working AI provider. Rule-only mode does not require a live AI call.
 
@@ -493,10 +501,24 @@ npm run build
 | Evidence recovery | 17/17 |
 | Contextual scope | 9/9 |
 | Quota protection | 14/14 |
-| Round 2 corrections | 12/12 |
-| **Total** | **79/79** |
+| Round 2 corrections, including past-date validation | 18/18 |
+| **Total** | **85/85** |
 
-The team's local unittest log recorded 79 passing tests in 1.132 seconds. The team also confirmed pytest collection and execution of the same selected suite. This is a test-run duration, not live AI latency. Provider-failure warnings during mocked tests are expected.
+We verified a fresh clone of commit `09cda1c` using a fresh virtual environment and `npm ci`:
+
+| Check | Result |
+| --- | --- |
+| Backend pytest | 85 passed (3.03 s) |
+| Backend subtests | 68 passed |
+| Frontend Node tests | 12 passed |
+| **Distinct primary tests** | **97 passed** |
+| ESLint | No reported errors |
+| Vite production build | Passed (344 ms) |
+| Dependency check | No broken requirements |
+| npm audit | 0 reported vulnerabilities |
+| Final Git working tree | Clean |
+
+Evidence: [fresh-clone verification transcript](docs/fresh-clone-verification.txt). These are team-run verification results. Test execution times are not live AI latency. Subsequent documentation-only commits do not change the tested implementation. Provider-failure warnings during mocked tests are expected.
 
 Optional pytest reproduction (install pytest in the development environment if needed):
 
@@ -506,14 +528,14 @@ python -m pytest --collect-only -q verify_release.py test_evidence_recovery.py t
 python -m pytest -q verify_release.py test_evidence_recovery.py test_contextual_scope.py test_quota_protection.py test_round2_corrections.py test_gemini.py test_pipeline.py
 ```
 
-The two standalone live scripts now have guarded entry points; importing them during collection does not call providers. Run `python test_gemini.py` or `python test_pipeline.py` only when deliberately testing live connectivity with your own credentials. They are not counted as additional offline tests. The 79-test result covers the named suite, not every possible test file in the repository.
+The two standalone live scripts now have guarded entry points; importing them during collection does not call providers. Run `python test_gemini.py` or `python test_pipeline.py` only when deliberately testing live connectivity with your own credentials. They are not counted as additional offline tests. The 85-test result covers the named suite, not every possible test file in the repository.
 
 ### Provider and production checks
 
 - The old Gemini model returned HTTP 503 (high demand) after successful metadata retrieval. The API key and model ID were recognised.
 - Gemini 3.5 Flash-Lite successfully returned structured extraction and contextual gaps; live Gemini calls also succeeded when Groq extraction and decision assistance were deliberately made to fail locally.
 - Offline regression tests cover rule-only analysis and graceful decision-assistance failure. Provider availability remains variable; these checks are not an uptime guarantee.
-- The Render dashboard showed commit `5465e0c` live; the team subsequently updated the Gemini model and reported successful live application checks for analysis, budget templates, approval validation, other suggestions and brief/PDF exports. These are team checks, not an independent production fallback audit.
+- The team reported successful live application checks for analysis, budget templates, approval validation, other suggestions and brief/PDF exports. The team confirmed deployment of `09cda1c` on Render and successful live past-date validation. These are team checks, not an independent production fallback audit.
 
 Manual acceptance checks cover analysis, evidence inspection, contextual gaps, suggestion caching, approval, score updates, exports, navigation, responsiveness and public frontend/backend connectivity. The team reported successful local and deployed application testing. This README does not claim an independently measured extraction accuracy or a benchmark score.
 
@@ -524,13 +546,13 @@ Manual acceptance checks cover analysis, evidence inspection, contextual gaps, s
 - Request-size limits, application-wide rate limits, provider-request limits and restricted AI concurrency reduce excessive usage. Optional per-client limiting is disabled in the initial proxy-based deployment configuration.
 - Application counters, caches and sessions are in memory. Restarts, redeployments, inactivity expiry or session eviction may clear them; the demo is not permanent project storage. Export reports before leaving.
 - Provider token quotas and service availability can still limit AI operation. The application supports rule-only analysis or manual clarification when AI functionality cannot run.
-- Exact evidence matching is not semantic entailment. AI can omit requirements, misunderstand context or suggest unsuitable options. The standard maximum-budget question has a basic amount/currency check, and the standard delivery/launch question checks common date/duration formats. Common non-answers and standard unfilled placeholders are rejected. Human approval records a decision but does not guarantee that the answer resolves the selected question; check answer relevance and concrete values before approving. Review evidence and all proposed decisions.
+- Exact evidence matching is not semantic entailment. AI can omit requirements, misunderstand context or suggest unsuitable options. The standard maximum-budget question has a basic amount/currency check, and the standard delivery/launch question checks common date/duration formats and rejects recognised past deadlines using IST. Common non-answers and standard unfilled placeholders are rejected. Human approval records a decision but does not guarantee that the answer resolves the selected question; check answer relevance and concrete values before approving. Review evidence and all proposed decisions.
 - Completeness is based on tracked requirements, not a calibrated risk score. Domain templates do not cover every possible project decision.
 - No authentication is required for the demo; it is not designed for confidential multi-user project management.
 
 ## Post-build feedback
 
-Nine form responses (4 freelancers, 4 students and 1 developer) were collected after deployment. All nine responses, including a uniformly negative response, are included. This small self-reported sample is exploratory, not a controlled benchmark or a new evaluation of v1.0.2.
+Nine form responses (4 freelancers, 4 students and 1 developer) were collected after deployment. All nine responses, including a uniformly negative response, are included. This small self-reported sample is exploratory, not a controlled benchmark or an evaluation of the final deadline validation.
 
 | Evaluation parameter | Mean / 5 | Median / 5 |
 | --- | ---: | ---: |
@@ -550,7 +572,7 @@ Nine form responses (4 freelancers, 4 students and 1 developer) were collected a
 
 ScopeRadar has the highest median and navigation has the lowest mean. The results support further exploration of onboarding and workflow clarity, not a claim of broad market validation.
 
-Feedback highlights first-time guidance, visual consistency, mobile layout, clearer editing/approval, context-aware questions, improved exports and client collaboration. Round 3 will address these through guided onboarding, interactive labelled previews, streamlined interface and copy, better source/assumption distinctions, customizable templates and export discovery. Shareable client links, project management, versions, change tracking and approvals require appropriate privacy and persistent-state design and may extend beyond the round. Two additional respondents requested a separate sample-demo workspace and supporting-document uploads (PDF, DOCX, XLSX, Markdown and images). Round 3 will assess these requests, including safe file processing and source traceability; full document support may extend beyond the round. The v1.0.2 corrections address the observed budget-template failure and replace the previously unreliable Gemini configuration; ongoing provider reliability and broader answer relevance remain evaluation priorities.
+Feedback highlights first-time guidance, visual consistency, mobile layout, clearer editing/approval, context-aware questions, improved exports and client collaboration. Round 3 will address these through guided onboarding, interactive labelled previews, streamlined interface and copy, better source/assumption distinctions, customizable templates and export discovery. Shareable client links, project management, versions, change tracking and approvals require appropriate privacy and persistent-state design and may extend beyond the round. Two additional respondents requested a separate sample-demo workspace and supporting-document uploads (PDF, DOCX, XLSX, Markdown and images). Round 3 will assess these requests, including safe file processing and source traceability; full document support may extend beyond the round. The implemented corrections address the observed budget-template failure and replace the Gemini configuration that was unavailable during generation tests; ongoing provider reliability and broader answer relevance remain evaluation priorities.
 
 ## Round 3 roadmap — proposed, not implemented
 
@@ -571,7 +593,7 @@ A proposed evaluation benchmark will use labeled synthetic client requests to co
 | S T Yeshwanth | Backend APIs, sessions, security and clarification workflow | `main.py`, `security.py`, `clarify_loop.py` |
 | Akkala Vijay Kiran Reddy | Evidence verification, contextual scope analysis, regression testing and deployment | `evidence_guard.py`, `scope_radar.py`, `verify_release.py` |
 
-These are responsibility areas and related modules, not claims of exclusive file authorship.
+All project files were uploaded to GitHub by our team leader, Malladi Sujith Babu, who managed the repository and committed changes on behalf of Team TechTitans. These are agreed responsibility areas and related modules, not claims of exclusive file authorship. Remaining integration, manual analysis, brief generation, domain templates, readiness and regression tests were shared work.
 
 Developed for the TryHackingMe Hackathon 2026.
 
