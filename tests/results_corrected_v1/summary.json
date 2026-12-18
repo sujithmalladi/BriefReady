@@ -1,0 +1,216 @@
+{
+  "per_system": {
+    "r3": {
+      "evidence": {
+        "scored": 20,
+        "total": 20,
+        "tp": 10,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "false_approval_rate": 0.0,
+        "attempted": 20,
+        "errors": 0,
+        "historical_failed_attempts": 0,
+        "mean_success_ms": 119.24,
+        "provider_attempts": 0,
+        "confirmed_invalid_input_quotes": 0,
+        "confirmed_invalid_returned_quotes": 0,
+        "negation_conditional_false_confirmations": 0
+      },
+      "scope": {
+        "scored": 0,
+        "total": 20,
+        "gap_tp": 0,
+        "gap_fp": 0,
+        "gap_fn": 0,
+        "gap_precision": null,
+        "gap_recall": null,
+        "critical_tp": 0,
+        "critical_fp": 0,
+        "critical_fn": 0,
+        "critical_precision": null,
+        "critical_recall": null,
+        "ndcg_at_3": null,
+        "critical_recall_at_3": null,
+        "ranking_cases": 0,
+        "attempted": 0,
+        "errors": 0,
+        "historical_failed_attempts": 0,
+        "mean_success_ms": null,
+        "provider_attempts": 0
+      },
+      "clarify": {
+        "scored": 0,
+        "total": 20,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "accuracy": null,
+        "false_approval_rate": null,
+        "attempted": 0,
+        "errors": 0,
+        "historical_failed_attempts": 0,
+        "mean_success_ms": null,
+        "provider_attempts": 0,
+        "conflict_cases_scored": 0,
+        "conflict_answers_blocked": 0
+      }
+    }
+  },
+  "matched_successful_cases": {
+    "evidence": {
+      "matched_cases": 0,
+      "metrics": {
+        "llm": {
+          "scored": 0,
+          "total": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": null,
+          "false_approval_rate": null
+        },
+        "r2": {
+          "scored": 0,
+          "total": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": null,
+          "false_approval_rate": null
+        },
+        "r3": {
+          "scored": 0,
+          "total": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": null,
+          "false_approval_rate": null
+        }
+      }
+    },
+    "scope": {
+      "matched_cases": 0,
+      "metrics": {
+        "llm": {
+          "scored": 0,
+          "total": 0,
+          "gap_tp": 0,
+          "gap_fp": 0,
+          "gap_fn": 0,
+          "gap_precision": null,
+          "gap_recall": null,
+          "critical_tp": 0,
+          "critical_fp": 0,
+          "critical_fn": 0,
+          "critical_precision": null,
+          "critical_recall": null,
+          "ndcg_at_3": null,
+          "critical_recall_at_3": null,
+          "ranking_cases": 0
+        },
+        "r2": {
+          "scored": 0,
+          "total": 0,
+          "gap_tp": 0,
+          "gap_fp": 0,
+          "gap_fn": 0,
+          "gap_precision": null,
+          "gap_recall": null,
+          "critical_tp": 0,
+          "critical_fp": 0,
+          "critical_fn": 0,
+          "critical_precision": null,
+          "critical_recall": null,
+          "ndcg_at_3": null,
+          "critical_recall_at_3": null,
+          "ranking_cases": 0
+        },
+        "r3": {
+          "scored": 0,
+          "total": 0,
+          "gap_tp": 0,
+          "gap_fp": 0,
+          "gap_fn": 0,
+          "gap_precision": null,
+          "gap_recall": null,
+          "critical_tp": 0,
+          "critical_fp": 0,
+          "critical_fn": 0,
+          "critical_precision": null,
+          "critical_recall": null,
+          "ndcg_at_3": null,
+          "critical_recall_at_3": null,
+          "ranking_cases": 0
+        }
+      }
+    },
+    "clarify": {
+      "matched_cases": 0,
+      "metrics": {
+        "llm": {
+          "scored": 0,
+          "total": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": null,
+          "false_approval_rate": null
+        },
+        "r2": {
+          "scored": 0,
+          "total": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": null,
+          "false_approval_rate": null
+        },
+        "r3": {
+          "scored": 0,
+          "total": 0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "accuracy": null,
+          "false_approval_rate": null
+        }
+      }
+    }
+  },
+  "warning": "Draft synthetic labels; compare matched cases and disclose failures and incomplete coverage. Module-level, not end-to-end latency."
+}

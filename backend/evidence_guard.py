@@ -1,8 +1,11 @@
 import re
 
+from semantic_verifier import deterministic_verdict, verify_interpretation
+
 from schemas import (
     ExtractionResult,
-    ReviewedRequirement
+    ReviewedRequirement,
+    SemanticVerification
 )
 
 
@@ -94,6 +97,77 @@ def _unique_literal_matches(text, value):
     ))
 
 
+# Narrow extension for mixed coordinated predicates, e.g. "The site
+# should look modern, be secure and support 500 users". The shared
+# subject/modal is "The site should", not "The site should be".
+_MIXED_BE_PREFIX = re.compile(
+    r"^(?P<prefix>(?:[\w-]+\s+){1,6}?(?:should|must|will|can))\s+"
+    r"(?P<tail>be\s+.+)$", re.IGNORECASE
+)
+_SIMPLE_DESCRIPTOR = re.compile(
+    r"(?:look|feel|appear|seem|load|run|work|perform|remain|be)\s+(.+)",
+    re.IGNORECASE
+)
+_LIST_SEPARATOR = re.compile(r"(?:,\s*(?:and\s+)?|\s+and\s+)", re.IGNORECASE)
+_RECOVERY_EXTRA_UNCERTAINTY = re.compile(r"\b(?:may|would|or|except|only if)\b", re.IGNORECASE)
+
+
+def _normalised_quote(text):
+    return " ".join(text.casefold().split()).removesuffix(".").strip()
+
+
+def _recover_mixed_predicate(original_text, quote):
+    """Recover an exact be + vague descriptor from a simple coordinated list.
+
+    This is deliberately not a general parser: intervening items must be
+    simple descriptor predicates, not arbitrary clauses with new actors.
+    All recovered items still require human approval.
+    """
+    clause = _MIXED_BE_PREFIX.fullmatch(quote)
+    if not clause or UNCERTAIN_CONTEXT.search(quote) or INJECTION_PATTERN.search(quote):
+        return None
+    prefix = clause.group("prefix")
+    tail = clause.group("tail")
+    descriptor = " ".join(tail.split()[1:])
+    if not VAGUE_PATTERN.fullmatch(descriptor):
+        return None
+    tails = _unique_literal_matches(original_text, tail)
+    if len(tails) != 1:
+        return None
+    start, end = tails[0].span()
+    candidates = set()
+    for anchor in _unique_literal_matches(original_text, prefix):
+        if start <= anchor.end():
+            continue
+        between = original_text[anchor.end():start]
+        if len(between) > 160 or re.search(r"[.!?;\n]", between):
+            continue
+        # Require a comma or conjunction immediately before the recovered
+        # predicate, with only simple, known descriptor predicates before it.
+        separator = re.search(r"(?:,\s*(?:and\s+)?|\s+and\s+)$", between, re.IGNORECASE)
+        if not separator:
+            continue
+        preceding = between[:separator.start()].strip()
+        predicates = _LIST_SEPARATOR.split(preceding)
+        if not predicates or any(
+            not (match := _SIMPLE_DESCRIPTOR.fullmatch(" ".join(part.split())))
+            or not VAGUE_PATTERN.fullmatch(match.group(1))
+            for part in predicates
+        ):
+            continue
+        context = get_source_context(original_text, anchor.start(), end)
+        if (UNCERTAIN_CONTEXT.search(context) or INJECTION_PATTERN.search(context)
+                or _RECOVERY_EXTRA_UNCERTAINTY.search(context)):
+            continue
+        # Avoid embedded subjects or a different actor earlier in the clause.
+        if not re.match(r"^(?:(?:the|a|an)\s+)?" + _literal_pattern(prefix) + r"(?!\w)", context, re.IGNORECASE):
+            continue
+        if not re.match(r"(?:\s*$|\s*[,.!?;\n]|\s+and\b)", original_text[end:], re.IGNORECASE):
+            continue
+        candidates.add((start, end))
+    return next(iter(candidates)) if len(candidates) == 1 else None
+
+
 def recover_source_quote(original_text, proposed_quote):
     """Return a unique source span or None; never infer semantic equivalence.
 
@@ -128,7 +202,7 @@ def recover_source_quote(original_text, proposed_quote):
     candidates = set()
     tail_matches = _unique_literal_matches(original_text, tail)
     if len(tail_matches) != 1:
-        return None
+        return _recover_mixed_predicate(original_text, quote)
     for anchor in _unique_literal_matches(original_text, prefix):
         for match in tail_matches:
             start, end = match.span()
@@ -152,12 +226,98 @@ def recover_source_quote(original_text, proposed_quote):
             candidates.add((start, end))
     if len(candidates) == 1:
         return next(iter(candidates))
+    if candidates:
+        return None
+    return _recover_mixed_predicate(original_text, quote)
+
+
+
+# These rules repair a missing shared subject/modal, not arbitrary paraphrases.
+# Require a unique, exact, complete predicate in a simple affirmative sentence.
+# The small role/action vocabulary is intentionally conservative.
+_CONTEXT_ACTOR = r"(?:the )?(?:staff|employees|users|customers|patients|administrators|managers|doctors|members|visitors)"
+_CONTEXT_MODAL = r"(?:can|must|should|will)"
+_CONTEXT_CLAUSE = re.compile(
+    rf"(?P<actor>{_CONTEXT_ACTOR}) (?P<modal>{_CONTEXT_MODAL}) (?P<predicate>[a-z][a-z ]{{1,119}})"
+)
+_CONTEXT_EXTRA_UNCERTAINTY = re.compile(
+    r"\b(?:may|would|or|except|only|until|when|provided|assuming|pending|subject to|"
+    r"after|before|rather than|instead|proposed|example|hypothetical|possible|"
+    r"required|mandatory|prohibited|forbidden|cannot|unable|avoid|disable)\b"
+)
+_BOOKING_EQUIVALENTS = frozenset({"book tables", "reserve tables", "make table reservations"})
+_MENU_ACTIONS = frozenset({"browse the menu", "view the menu", "read the menu"})
+
+
+def _contextual_partial_entailment(original_text, start, end, evidence, candidate, context):
+    """Return a narrow deterministic proof or None (normal verification).
+
+    The quotation remains verbatim and atomic. Do not use an unrelated
+    sentence, a fuzzy lexical match, or NLI confidence to force acceptance.
+    Called only after the original quote/status safeguards have passed.
+    """
+    if len(context) > 240 or len(candidate) > 240:
+        return None
+    # Only one occurrence, including case/whitespace variants, at word boundaries.
+    matches = _unique_literal_matches(original_text, evidence)
+    if len(matches) != 1 or matches[0].span() != (start, end):
+        return None
+    if original_text.count(context) != 1:
+        return None
+    context_start = original_text.index(context)
+    if not (context_start <= start < end <= context_start + len(context)):
+        return None
+    # Avoid interpreting text after a semicolon, heading or embedded quotation
+    # as a fresh unconditional assertion.
+    preceding = original_text[:context_start].rstrip()
+    if preceding and preceding[-1] not in ".!?":
+        return None
+    sentence = _normalised_quote(context)
+    claim = _normalised_quote(candidate)
+    quote = _normalised_quote(evidence)
+    if (_CONTEXT_EXTRA_UNCERTAINTY.search(sentence)
+            or _CONTEXT_EXTRA_UNCERTAINTY.search(claim)
+            or UNCERTAIN_CONTEXT.search(context) or UNCERTAIN_CONTEXT.search(candidate)
+            or INJECTION_PATTERN.search(context) or INJECTION_PATTERN.search(candidate)
+            or VAGUE_PATTERN.search(context) or VAGUE_PATTERN.search(candidate)):
+        return None
+    # Never bypass atomic quantity, currency, modality or exact-match rules.
+    if deterministic_verdict(evidence, candidate) is not None:
+        return None
+    source_clause = _CONTEXT_CLAUSE.fullmatch(sentence)
+    claim_clause = _CONTEXT_CLAUSE.fullmatch(claim)
+    if not source_clause or not claim_clause:
+        return None
+    if any(source_clause[k] != claim_clause[k] for k in ("actor", "modal")):
+        return None
+    predicate = source_clause["predicate"]
+    target = claim_clause["predicate"]
+    # Require the original exact predicate, not a selected object or substring.
+    if predicate == target == quote and " and " not in predicate:
+        return SemanticVerification(
+            verdict="entailed", method="rules",
+            reason="The complete original sentence explicitly supplies the same actor and modal as the exact quoted predicate."
+        )
+    # Shared subject/modal for a simple booking action or a narrowly
+    # defined two-action coordination. Both conjuncts must be recognizable.
+    parts = predicate.split(" and ")
+    booking_is_complete = predicate == quote or (
+        len(parts) == 2 and parts[0] in _MENU_ACTIONS and parts[1] == quote
+    )
+    if (booking_is_complete and quote in _BOOKING_EQUIVALENTS
+            and target in _BOOKING_EQUIVALENTS):
+        return SemanticVerification(
+            verdict="entailed", method="rules",
+            reason="The original sentence supplies the same actor and modal; the quoted booking action and the interpretation use an allowed equivalent table-booking phrase."
+        )
     return None
 
 
 def verify_requirements(
     original_text: str,
-    extraction: ExtractionResult
+    extraction: ExtractionResult,
+    *,
+    use_nli: bool = True
 ) -> list[ReviewedRequirement]:
 
     reviewed = []
@@ -198,6 +358,7 @@ def verify_requirements(
                     status="Unclear",
                     evidence=None,
                     candidate_text=item.requirement,
+                    semantic_verification=verify_interpretation("", item.requirement, use_nli=False),
                     reason=(
                         "The supporting quotation "
                         "was not found in the "
@@ -281,6 +442,33 @@ def verify_requirements(
         if recovered and "recovered" not in reason:
             reason += " Verbatim source phrase recovered; human approval required."
 
+        # The semantic result can only downgrade, never bypass the existing
+        # quote, ambiguity, recovery or injection safeguards.
+        premise = evidence
+        # The atomic evidence remains the exact source span. For a recovered
+        # mixed predicate, the complete original sentence supplies its shared
+        # subject and modal to NLI. Never bypass atomic quantity/currency rules,
+        # and never use the wider sentence for a different AI interpretation.
+        if (recovered and _normalised_quote(item.evidence) == _normalised_quote(item.requirement)
+                and evidence.lower().startswith("be ")
+                and _recover_mixed_predicate(original_text, _normalised_quote(item.evidence)) == (start, end)
+                and deterministic_verdict(evidence, item.requirement) is None):
+            premise = context
+            reason += " Semantic interpretation uses the containing original sentence for its shared subject and modal."
+        semantic = None
+        if status == "Confirmed" and item.category == "functional" and not recovered:
+            semantic = _contextual_partial_entailment(
+                original_text, start, end, evidence, item.requirement, context
+            )
+            if semantic is not None:
+                reason += " Semantic review: " + semantic.reason
+        if semantic is None:
+            semantic = verify_interpretation(premise, item.requirement,
+                                             use_nli=use_nli and not bool(INJECTION_PATTERN.search(context)))
+        if semantic.verdict != "entailed":
+            status = "Unclear"
+            reason += " Semantic review: " + semantic.reason
+
         reviewed.append(
             ReviewedRequirement(
                 id=requirement_id,
@@ -295,7 +483,8 @@ def verify_requirements(
                 source_start=start,
                 source_end=end,
                 reason=reason,
-                candidate_text=item.requirement
+                candidate_text=item.requirement,
+                semantic_verification=semantic
             )
         )
 

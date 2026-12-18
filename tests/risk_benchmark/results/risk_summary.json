@@ -1,0 +1,12 @@
+{
+  "case_count": 18,
+  "draft_gate_matches": 18,
+  "draft_gate_match_rate_not_accuracy": 1.0,
+  "dependency_precedence_pairs": 8,
+  "dependency_precedence_passes": 8,
+  "draft_readiness_pairs": 4,
+  "draft_readiness_pair_matches": 4,
+  "dataset_review_status": "draft_synthetic_not_independently_reviewed",
+  "external_api_calls": 0,
+  "note": "Synthetic functional consistency check only. Draft labels are not independent ground truth and must not be reported as validated accuracy."
+}

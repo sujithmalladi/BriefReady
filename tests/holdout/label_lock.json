@@ -1,0 +1,17 @@
+{
+  "locked_at_utc": "2026-12-16T17:14:57.040203+00:00",
+  "case_count": 30,
+  "agreement_cases": 29,
+  "disagreements": [
+    "HC07"
+  ],
+  "inputs_sha256": "a381d5585034c89fa0b79646fa7fa616beddb44dce804ba9e05612b540013b25",
+  "cases_sha256": "cbdc2b9da44188d005bfdc5eb3e73d5e3dac324517330bb2d33fb729d4c38306",
+  "reviewer1_sha256": "e4903da029b9e3a4fd0ffca58fb6101215fb06780ec1760925eef570baa08f82",
+  "reviewer2_sha256": "f03a73255ab1b6c58fc74879153ed1080fb5100ceb6e7704bac3b4a3b8e2010e",
+  "adjudicated_sha256": "e4903da029b9e3a4fd0ffca58fb6101215fb06780ec1760925eef570baa08f82",
+  "backend_manifest_sha256": "af9922df41863596e5591c5f609446a92037df862eb4113b7f3c7d300764c15a",
+  "runner_sha256": "ee719cf591556cc65bc73bae9184e7a81998be3eef7eeb4fb254cdd0b9794baf",
+  "wrapper_sha256": "68c793ff8aa112a75459115d7a77184f1fd3229679592d1fd520449ef5b826ce",
+  "note": "Human review independence is procedural, not verified by software."
+}

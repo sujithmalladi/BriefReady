@@ -7,6 +7,7 @@ from schemas import (
 )
 
 from domain_templates import get_decisions
+from risk_readiness import refresh_risk_assessment
 
 
 PRIORITY_ORDER = {
@@ -152,6 +153,7 @@ def analyse_scope(
                     "category": decision["category"],
                     "requirement": decision["label"],
                     "status": "Unclear",
+                    "semantic_verification": None,
                     "reason": (
                         "This decision requires "
                         "independent clarification."
@@ -290,7 +292,7 @@ def build_scope_report(requirements, questions, rejected=None):
     else:
         readiness = "Ready for human review"
 
-    return ScopeReport(
+    report = ScopeReport(
         requirements=requirements,
         questions=questions,
         rejected_suggestions=rejected or [],
@@ -301,6 +303,7 @@ def build_scope_report(requirements, questions, rejected=None):
         critical_blockers=blockers,
         readiness_status=readiness
     )
+    return refresh_risk_assessment(report)
 
 def merge_contextual_gaps(report, original_text, gaps):
     """Add relevant unanswered decisions without inventing source evidence."""

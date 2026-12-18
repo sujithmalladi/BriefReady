@@ -1,0 +1,5 @@
+﻿case_a,case_a_scenario,case_b,case_b_scenario,reviewer_more_ready_or_tie,reviewer_reason
+R03,Budget and scope agreed; visual preferences still unclear.,R04,"Identical raw completion to R03, but project boundaries are missing.",,
+R01,All seven planning areas confirmed; no open decisions.,R02,Eight cosmetic choices confirmed but maximum expenditure remains missing.,,
+R13,Budget is agreed after a client decision; visual question remains unresolved.,R14,Before client budget approval: budget missing; layout remains unresolved.,,
+R15,"After all decisions are agreed: same scope as R13 and R14, with both design items confirmed.",R13,Budget is agreed after a client decision; visual question remains unresolved.,,

@@ -2,7 +2,7 @@ import secrets
 import re
 import time
 from threading import Lock
-from schemas import ManualEvidenceInput
+from schemas import ManualEvidenceInput, AnswerReview
 from manual_evidence import add_manual_evidence
 import logging
 
@@ -15,19 +15,22 @@ from security import (
     AILimitError,
     MAX_SUGGESTIONS_PER_SESSION
 )
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Depends
+from workspace_auth import router as workspace_auth_router, owner_for_analysis, check_owned
 from pydantic import BaseModel, Field
 
 from schemas import (
     ProjectRequest,
-    ClarificationInput
+    ClarificationInput, ClarificationBatchInput
 )
 
 from ai_engine import extract_requirements
 from evidence_guard import verify_requirements
 from scope_radar import analyse_scope, merge_contextual_gaps
-from decision_assist import generate_contextual_gaps, generate_answer_suggestions
-from clarify_loop import apply_clarification
+from risk_readiness import refresh_risk_assessment
+from decision_assist import generate_contextual_gaps, generate_answer_suggestions, generate_structured
+from clarify_loop import apply_clarification, preview_clarification, apply_clarifications
+from contextual_answer import prepare_update, ContextualBlocked, ContextualVerdicts, PROMPT
 from brief_generator import generate_brief
 from manual_engine import manual_extraction
 
@@ -93,6 +96,8 @@ def cleanup_sessions():
 
 def build_response(session_id, session):
 
+    refresh_risk_assessment(session["report"])
+
     generated = generate_brief(
         session["project_name"],
         session["report"]
@@ -104,6 +109,7 @@ def build_response(session_id, session):
         "project_type": session["project_type"],
         "original_text": session["original_text"],
         "mode": session["mode"],
+        "contextual_validation_required": session.get("contextual_validation_required", session["mode"] == "AI"),
         "provider": session.get("provider"),
         "model": session.get("model"),
         "notice": session["notice"],
@@ -131,10 +137,18 @@ def health_check():
     }
 
 
+# BriefReady workspace authentication
+app.include_router(workspace_auth_router)
+
+def require_owned_workspace(session_id: str, request: Request):
+    with session_lock:
+        check_owned(request, sessions.get(session_id))
+
 @app.post("/analyse")
-def analyse_project(data: AnalyseInput):
+def analyse_project(data: AnalyseInput, request: Request = None):
 
     original_text = data.request_text
+    auth_owner = owner_for_analysis(request, original_text)
 
     if len(original_text.strip()) < 10:
         raise HTTPException(
@@ -201,7 +215,8 @@ def analyse_project(data: AnalyseInput):
 
     reviewed = verify_requirements(
         original_text,
-        extraction
+        extraction,
+        use_nli=(mode == "AI")
     )
 
     report = analyse_scope(
@@ -257,10 +272,13 @@ def analyse_project(data: AnalyseInput):
     session_id = secrets.token_urlsafe(24)
 
     session = {
+        "auth_owner": auth_owner,
         "project_name": extraction.project_name,
         "project_type": extraction.project_type,
         "original_text": original_text,
         "mode": mode,
+        # AI-requested sessions must not bypass contextual validation if extraction falls back.
+        "contextual_validation_required": not data.manual_mode,
         "provider": extraction._provider if mode == "AI" else None,
         "model": extraction._model if mode == "AI" else None,
         "notice": notice,
@@ -291,7 +309,7 @@ def analyse_project(data: AnalyseInput):
         )
 
 
-@app.post("/suggestions/{session_id}")
+@app.post("/suggestions/{session_id}", dependencies=[Depends(require_owned_workspace)])
 def suggest_answers(session_id: str, data: SuggestionInput):
     # Take a snapshot, then release the lock before calling external AI.
     with session_lock:
@@ -395,54 +413,115 @@ def suggest_answers(session_id: str, data: SuggestionInput):
         return {**payload, "cached": False}
 
 
-@app.post("/clarify/{session_id}")
-def clarify_project(
-    session_id: str,
-    data: ClarificationInput
-):
+# The successful preview is reusable only for this exact report/answer and a
+# short window. The cache is private, in-memory, and never accepts client verdicts.
+REVIEW_CACHE_TTL = 60
 
+
+def _evaluate_context(context):
+    return protected_ai_call(
+        lambda _text: generate_structured(PROMPT, context, ContextualVerdicts),
+        context["original_request"]
+    )
+
+
+def _clarification_snapshot(session_id):
+    # Caller holds the lock. No external inference is performed under it.
+    cleanup_sessions()
+    session = sessions.get(session_id)
+    if session is None:
+        raise session_unavailable()
+    return session
+
+
+def _assert_current(session_id, snapshot):
+    session = _clarification_snapshot(session_id)
+    if session['report'] is not snapshot:
+        raise HTTPException(status_code=409, detail='The project changed during answer verification. Review the latest report and retry.')
+    return session
+
+
+def _review_key(answers):
+    return tuple((a.question_id, a.answer.strip()) for a in answers)
+
+
+def _write_clarifications(session_id, answers):
+    if not all(a.approved for a in answers):
+        raise HTTPException(status_code=400, detail='Human approval is required for every answer.')
+    if any(ANSWER_PLACEHOLDER.search(a.answer) for a in answers):
+        raise HTTPException(status_code=400, detail="Replace answer placeholders with the client's actual decision before approving.")
     with session_lock:
-
-        cleanup_sessions()
-
-        session = sessions.get(session_id)
-
-        if session is None:
-
-            raise session_unavailable()
-
-        if data.approved and ANSWER_PLACEHOLDER.search(data.answer):
-            raise HTTPException(
-                status_code=400,
-                detail="Replace answer placeholders with the client's actual decision before approving."
-            )
-
-        try:
-
-            updated_report = apply_clarification(
-                session["report"],
-                data
-            )
-
-        except ValueError as error:
-
-            raise HTTPException(
-                status_code=400,
-                detail=str(error)
-            )
-
-        session["report"] = updated_report
-        # Confirmed context changed; invalidate all cached suggestions.
-        session["suggestion_cache"].clear()
-        session["updated_at"] = time.monotonic()
-
-        return build_response(
-            session_id,
-            session
-        )
+        session = _clarification_snapshot(session_id)
+        snapshot = session['report']
+        original = session['original_text']
+        requires_ai = session.get('contextual_validation_required', session['mode'] == 'AI')
+        cached = session.get('contextual_preview')
+        reusable = (cached and cached['report'] is snapshot and cached['key'] == _review_key(answers)
+                    and time.monotonic() - cached['time'] < REVIEW_CACHE_TTL)
+        staged = cached['staged'] if reusable and requires_ai else None
+    try:
+        if requires_ai:
+            if staged is None:
+                staged = prepare_update(snapshot, answers, original, evaluator=_evaluate_context)
+        else:
+            # Rule-only analysis deliberately never sends data to a provider.
+            # Preserve its existing human-reviewed workflow; no AI claim.
+            staged = (apply_clarification(snapshot, answers[0], original_text=original)
+                      if len(answers) == 1 else apply_clarifications(snapshot, answers, original_text=original))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)[:490]) from None
+    with session_lock:
+        current = _assert_current(session_id, snapshot)
+        current['report'] = staged
+        current.pop('contextual_preview', None)
+        current['suggestion_cache'].clear()
+        current['updated_at'] = time.monotonic()
+        return build_response(session_id, current)
 
 
-@app.get("/session/{session_id}")
+@app.post("/clarify/{session_id}", dependencies=[Depends(require_owned_workspace)])
+def clarify_project(session_id: str, data: ClarificationInput):
+    return _write_clarifications(session_id, [data])
+
+
+@app.post("/clarify-review/{session_id}", dependencies=[Depends(require_owned_workspace)])
+def review_client_answer(session_id: str, data: ClarificationInput):
+    with session_lock:
+        session = _clarification_snapshot(session_id)
+        snapshot = session['report']
+        original = session['original_text']
+        requires_ai = session.get('contextual_validation_required', session['mode'] == 'AI')
+        cached = session.get('contextual_preview')
+        if (requires_ai and cached and cached['report'] is snapshot and cached['key'] == _review_key([data])
+                and time.monotonic() - cached['time'] < REVIEW_CACHE_TTL):
+            return cached['staged'].clarification_history[-1].answer_review.model_dump()
+    if not requires_ai:
+        review = preview_clarification(snapshot, data, original_text=original)
+        with session_lock:
+            _assert_current(session_id, snapshot)
+        return review.model_dump()
+    try:
+        staged = prepare_update(snapshot, [data.model_copy(update={'approved': True})], original, evaluator=_evaluate_context)
+    except ContextualBlocked as exc:
+        with session_lock:
+            _assert_current(session_id, snapshot)
+        return exc.review.model_dump()
+    except ValueError as exc:
+        with session_lock:
+            _assert_current(session_id, snapshot)
+        return AnswerReview(status='blocked', reason=str(exc)).model_dump()
+    with session_lock:
+        current = _assert_current(session_id, snapshot)
+        current['contextual_preview'] = {'report': snapshot, 'key': _review_key([data]), 'staged': staged, 'time': time.monotonic()}
+        return staged.clarification_history[-1].answer_review.model_dump()
+
+
+@app.post("/clarify-batch/{session_id}", dependencies=[Depends(require_owned_workspace)])
+def clarify_batch(session_id: str, data: ClarificationBatchInput):
+    return _write_clarifications(session_id, data.answers)
+
+
+@app.get("/session/{session_id}", dependencies=[Depends(require_owned_workspace)])
 def get_session(session_id: str):
 
     with session_lock:
@@ -460,7 +539,7 @@ def get_session(session_id: str):
             session
         )
 
-@app.post("/manual-evidence/{session_id}")
+@app.post("/manual-evidence/{session_id}", dependencies=[Depends(require_owned_workspace)])
 def submit_manual_evidence(
     session_id: str,
     data: ManualEvidenceInput
@@ -501,6 +580,7 @@ def submit_manual_evidence(
             )
 
         session["report"] = updated_report
+        session.pop("contextual_preview", None)
         # Confirmed context changed; invalidate all cached suggestions.
         session["suggestion_cache"].clear()
         session["updated_at"] = time.monotonic()

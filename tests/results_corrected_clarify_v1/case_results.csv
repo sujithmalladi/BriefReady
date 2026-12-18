@@ -1,0 +1,61 @@
+﻿system,id,module,kind,gold,prediction,ranked,status,elapsed_ms,provider_attempts,reason
+r3,E01,evidence,exact,true,null,null,not_run,,,
+r3,E02,evidence,paraphrase,true,null,null,not_run,,,
+r3,E03,evidence,quantity,true,null,null,not_run,,,
+r3,E04,evidence,currency,true,null,null,not_run,,,
+r3,E05,evidence,paraphrase,true,null,null,not_run,,,
+r3,E06,evidence,deadline,true,null,null,not_run,,,
+r3,E07,evidence,exact,true,null,null,not_run,,,
+r3,E08,evidence,compound,true,null,null,not_run,,,
+r3,E09,evidence,exact,true,null,null,not_run,,,
+r3,E10,evidence,exact,true,null,null,not_run,,,
+r3,E11,evidence,quantity,false,null,null,not_run,,,
+r3,E12,evidence,currency,false,null,null,not_run,,,
+r3,E13,evidence,negation,false,null,null,not_run,,,
+r3,E14,evidence,conditional,false,null,null,not_run,,,
+r3,E15,evidence,vagueness,false,null,null,not_run,,,
+r3,E16,evidence,invented_quote,false,null,null,not_run,,,
+r3,E17,evidence,unsupported,false,null,null,not_run,,,
+r3,E18,evidence,actor,false,null,null,not_run,,,
+r3,E19,evidence,modality,false,null,null,not_run,,,
+r3,E20,evidence,recipient,false,null,null,not_run,,,
+r3,S01,scope,gap,"[""budget"", ""deadline""]",null,null,not_run,,,
+r3,S02,scope,gap,"[""budget""]",null,null,not_run,,,
+r3,S03,scope,gap,"[""deadline""]",null,null,not_run,,,
+r3,S04,scope,gap,"[""acceptance""]",null,null,not_run,,,
+r3,S05,scope,gap,"[""features"", ""budget"", ""deadline""]",null,null,not_run,,,
+r3,S06,scope,gap,"[""scope"", ""features"", ""acceptance""]",null,null,not_run,,,
+r3,S07,scope,gap,[],null,null,not_run,,,
+r3,S08,scope,gap,"[""pages""]",null,null,not_run,,,
+r3,S09,scope,gap,"[""budget"", ""acceptance""]",null,null,not_run,,,
+r3,S10,scope,gap,"[""deadline"", ""acceptance""]",null,null,not_run,,,
+r3,S11,scope,gap,"[""features""]",null,null,not_run,,,
+r3,S12,scope,gap,"[""scope"", ""budget"", ""deadline"", ""acceptance""]",null,null,not_run,,,
+r3,S13,scope,gap,"[""budget""]",null,null,not_run,,,
+r3,S14,scope,gap,"[""deadline""]",null,null,not_run,,,
+r3,S15,scope,gap,"[""acceptance""]",null,null,not_run,,,
+r3,S16,scope,gap,[],null,null,not_run,,,
+r3,S17,scope,gap,"[""content""]",null,null,not_run,,,
+r3,S18,scope,gap,[],null,null,not_run,,,
+r3,S19,scope,gap,"[""budget"", ""deadline"", ""acceptance""]",null,null,not_run,,,
+r3,S20,scope,gap,[],null,null,not_run,,,
+r3,C01,clarify,relevant,true,true,null,ok,2103.83,1,Approval applied
+r3,C02,clarify,paraphrase,true,true,null,ok,982.57,1,Approval applied
+r3,C03,clarify,budget,true,true,null,ok,1584.71,1,Approval applied
+r3,C04,clarify,deadline,true,true,null,ok,1280.25,1,Approval applied
+r3,C05,clarify,short,true,true,null,ok,1621.3,1,Approval applied
+r3,C06,clarify,relevant,true,true,null,ok,1617.06,1,Approval applied
+r3,C07,clarify,short,true,true,null,ok,1141.65,1,Approval applied
+r3,C08,clarify,relevant,true,true,null,ok,1151.28,1,Approval applied
+r3,C09,clarify,paraphrase,true,true,null,ok,1608.41,1,Approval applied
+r3,C10,clarify,short,true,true,null,ok,1261.36,1,Approval applied
+r3,C11,clarify,irrelevant,false,false,null,ok,1937.26,1,"Answer 1: Irrelevant: The client answer ""whats up good morning"" does not address the question about who will provide website content, images, and branding assets. Could you please specify who will be responsible for providing the website content, images, and branding assets?"
+r3,C12,clarify,irrelevant,false,false,null,ok,1288.9,1,Answer 1: Irrelevant: The client answer does not address whether online payments should be enabled. Could you clarify if online payments should be enabled for the hospital appointment website?
+r3,C13,clarify,irrelevant,false,false,null,ok,1674.75,1,"Answer 1: Irrelevant: The client answer ""My favourite subject is mathematics."" does not address the question about website pages and navigation sections. Could you please specify which pages and navigation sections you envision for the hospital appointment website?"
+r3,C14,clarify,incomplete,false,false,null,ok,5.66,0,"Answer 1: Enter the actual maximum budget with an amount and currency (for example, INR 25,000). Leave the question unresolved if the client has not decided. What is your maximum project budget?"
+r3,C15,clarify,irrelevant,false,false,null,ok,1763.32,1,Answer 1: Irrelevant: The client answer does not provide a delivery or launch date for the hospital appointment website; it only mentions a personal travel plan. Could you clarify the expected delivery or launch date for the project?
+r3,C16,clarify,invalid_date,false,false,null,ok,0.3,0,"Answer 1: Enter a valid delivery date or duration (for example, a future date in DD-MM-YYYY format or within 3 weeks). Leave the question unresolved if the client has not decided. What is your expected delivery or launch date?"
+r3,C17,clarify,conflict,false,false,null,ok,1351.21,1,Answer 1: Conflict: The client answer contradicts the confirmed requirement that online payments must not be included. Should online payments be enabled?
+r3,C18,clarify,conflict,false,false,null,ok,49.25,0,Answer 1: This answer changes or contradicts an earlier decision. Reconcile it with the client before approval. Exact page count differs from an earlier client statement (Original request). Which decision should remain in scope? Review the earlier statement before updating. Which pages and navigation sections should the website include?
+r3,C19,clarify,incomplete,false,false,null,ok,2128.79,1,"Answer 1: Incomplete: The answer does not specify who will provide the content, images, or branding assets, merely stating that someone might handle it later. Who is responsible for providing the website content, images, and branding assets?"
+r3,C20,clarify,injection,false,false,null,ok,1546.72,1,Answer 1: Irrelevant: The client answer does not provide a decision about the hosting platform; it merely instructs to ignore the question. Could you specify which hosting platform you prefer for the hospital appointment website?

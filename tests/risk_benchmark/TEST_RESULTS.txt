@@ -1,0 +1,5 @@
+Risk-aware ScopeRadar unit tests
+Command: python -m pytest -q test_risk_readiness.py
+Result: 13 passed in 0.09s
+
+The tests were run in an isolated working directory assembled from the Round 3 risk package and the matching Round 3 schema/ClarifyLoop modules. No user project files were modified and no external API calls were made.

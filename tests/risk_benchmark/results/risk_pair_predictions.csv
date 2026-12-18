@@ -1,0 +1,5 @@
+﻿case_a,case_b,system_more_ready_or_tie,case_a_gate,case_b_gate,case_a_weighted_readiness,case_b_weighted_readiness,draft_pair_match_not_accuracy,draft_reason
+R03,R04,R03,Review required,Blocked,95.0,75.0,True,Design preference is less consequential than unknown project scope.
+R01,R02,R01,Ready for human review,Blocked,100.0,85.0,True,A fully agreed project is more ready than one with unresolved maximum expenditure.
+R13,R14,R13,Review required,Blocked,97.5,82.5,True,Budget resolved while all other decisions unchanged.
+R15,R13,R15,Ready for human review,Review required,100.0,97.5,True,Remaining visual choice resolved.

@@ -1,0 +1,1111 @@
+{
+  "cases": [
+    {
+      "id": "R01",
+      "scenario": "All seven planning areas confirmed; no open decisions.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [],
+      "rejected": false,
+      "draft_gate": "Ready for human review",
+      "draft_precedence": []
+    },
+    {
+      "id": "R02",
+      "scenario": "Eight cosmetic choices confirmed but maximum expenditure remains missing.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Missing"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        },
+        {
+          "id": "visual1",
+          "category": "design",
+          "text": "Approved cosmetic choice 1",
+          "status": "Confirmed"
+        },
+        {
+          "id": "visual2",
+          "category": "design",
+          "text": "Approved cosmetic choice 2",
+          "status": "Confirmed"
+        },
+        {
+          "id": "visual3",
+          "category": "design",
+          "text": "Approved cosmetic choice 3",
+          "status": "Confirmed"
+        },
+        {
+          "id": "visual4",
+          "category": "design",
+          "text": "Approved cosmetic choice 4",
+          "status": "Confirmed"
+        },
+        {
+          "id": "visual5",
+          "category": "design",
+          "text": "Approved cosmetic choice 5",
+          "status": "Confirmed"
+        },
+        {
+          "id": "visual6",
+          "category": "design",
+          "text": "Approved cosmetic choice 6",
+          "status": "Confirmed"
+        },
+        {
+          "id": "visual7",
+          "category": "design",
+          "text": "Approved cosmetic choice 7",
+          "status": "Confirmed"
+        },
+        {
+          "id": "visual8",
+          "category": "design",
+          "text": "Approved cosmetic choice 8",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [
+        {
+          "id": "budget",
+          "priority": "High",
+          "critical": true
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Blocked",
+      "draft_precedence": []
+    },
+    {
+      "id": "R03",
+      "scenario": "Budget and scope agreed; visual preferences still unclear.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Unclear"
+        }
+      ],
+      "questions": [
+        {
+          "id": "design",
+          "priority": "Medium",
+          "critical": false
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Review required",
+      "draft_precedence": []
+    },
+    {
+      "id": "R04",
+      "scenario": "Identical raw completion to R03, but project boundaries are missing.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Missing"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [
+        {
+          "id": "scope",
+          "priority": "High",
+          "critical": true
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Blocked",
+      "draft_precedence": []
+    },
+    {
+      "id": "R05",
+      "scenario": "Only core workflow is tracked; other planning areas have not been reviewed.",
+      "requirements": [
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [],
+      "rejected": false,
+      "draft_gate": "Review required",
+      "draft_precedence": []
+    },
+    {
+      "id": "R06",
+      "scenario": "All seven areas confirmed, but an unsupported candidate still needs an omission review.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [],
+      "rejected": true,
+      "draft_gate": "Review required",
+      "draft_precedence": []
+    },
+    {
+      "id": "R07",
+      "scenario": "No tracked requirements or questions.",
+      "requirements": [],
+      "questions": [],
+      "rejected": false,
+      "draft_gate": "Insufficient information",
+      "draft_precedence": []
+    },
+    {
+      "id": "R08",
+      "scenario": "Security/data-access restriction is still missing despite other requirements being agreed.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        },
+        {
+          "id": "security",
+          "category": "constraint",
+          "text": "Required data-access restriction",
+          "status": "Missing"
+        }
+      ],
+      "questions": [
+        {
+          "id": "security",
+          "priority": "High",
+          "critical": true
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Blocked",
+      "draft_precedence": []
+    },
+    {
+      "id": "R09",
+      "scenario": "Other operational requirement is unclear; core workflow otherwise agreed.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        },
+        {
+          "id": "operations",
+          "category": "other",
+          "text": "Operational handover process",
+          "status": "Unclear"
+        }
+      ],
+      "questions": [
+        {
+          "id": "operations",
+          "priority": "Medium",
+          "critical": false
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Review required",
+      "draft_precedence": []
+    },
+    {
+      "id": "R10",
+      "scenario": "Scope, budget and delivery timeline are unresolved; budget and schedule depend on the scope.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Missing"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Missing"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Missing"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [
+        {
+          "id": "deadline",
+          "priority": "High",
+          "critical": true
+        },
+        {
+          "id": "budget",
+          "priority": "High",
+          "critical": true
+        },
+        {
+          "id": "scope",
+          "priority": "High",
+          "critical": true
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Blocked",
+      "draft_precedence": [
+        [
+          "scope",
+          "budget"
+        ],
+        [
+          "scope",
+          "deadline"
+        ],
+        [
+          "budget",
+          "deadline"
+        ]
+      ]
+    },
+    {
+      "id": "R11",
+      "scenario": "Functional workflow, acceptance tests and schedule are unresolved; tests and scheduling depend on workflow.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Missing"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Missing"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Missing"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [
+        {
+          "id": "deadline",
+          "priority": "High",
+          "critical": true
+        },
+        {
+          "id": "acceptance",
+          "priority": "High",
+          "critical": true
+        },
+        {
+          "id": "functional",
+          "priority": "High",
+          "critical": true
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Blocked",
+      "draft_precedence": [
+        [
+          "functional",
+          "acceptance"
+        ],
+        [
+          "functional",
+          "deadline"
+        ]
+      ]
+    },
+    {
+      "id": "R12",
+      "scenario": "A critical delivery date must be resolved before a noncritical visual preference.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Missing"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Missing"
+        }
+      ],
+      "questions": [
+        {
+          "id": "design",
+          "priority": "Medium",
+          "critical": false
+        },
+        {
+          "id": "deadline",
+          "priority": "High",
+          "critical": true
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Blocked",
+      "draft_precedence": [
+        [
+          "deadline",
+          "design"
+        ]
+      ]
+    },
+    {
+      "id": "R13",
+      "scenario": "Budget is agreed after a client decision; visual question remains unresolved.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Unclear"
+        },
+        {
+          "id": "visual2",
+          "category": "design",
+          "text": "Approved secondary layout",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [
+        {
+          "id": "design",
+          "priority": "Medium",
+          "critical": false
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Review required",
+      "draft_precedence": []
+    },
+    {
+      "id": "R14",
+      "scenario": "Before client budget approval: budget missing; layout remains unresolved.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Missing"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Unclear"
+        },
+        {
+          "id": "visual2",
+          "category": "design",
+          "text": "Approved secondary layout",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [
+        {
+          "id": "budget",
+          "priority": "High",
+          "critical": true
+        },
+        {
+          "id": "design",
+          "priority": "Medium",
+          "critical": false
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Blocked",
+      "draft_precedence": []
+    },
+    {
+      "id": "R15",
+      "scenario": "After all decisions are agreed: same scope as R13 and R14, with both design items confirmed.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        },
+        {
+          "id": "visual2",
+          "category": "design",
+          "text": "Approved secondary layout",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [],
+      "rejected": false,
+      "draft_gate": "Ready for human review",
+      "draft_precedence": []
+    },
+    {
+      "id": "R16",
+      "scenario": "A deadline is critical due to a fixed launch event; scope question is noncritical.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Unclear"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Missing"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [
+        {
+          "id": "scope",
+          "priority": "Medium",
+          "critical": false
+        },
+        {
+          "id": "deadline",
+          "priority": "High",
+          "critical": true
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Blocked",
+      "draft_precedence": [
+        [
+          "deadline",
+          "scope"
+        ]
+      ]
+    },
+    {
+      "id": "R17",
+      "scenario": "Content owner must be chosen before visual design can be approved.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Confirmed"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Missing"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Missing"
+        }
+      ],
+      "questions": [
+        {
+          "id": "design",
+          "priority": "Medium",
+          "critical": false
+        },
+        {
+          "id": "responsibility",
+          "priority": "Medium",
+          "critical": false
+        }
+      ],
+      "rejected": false,
+      "draft_gate": "Review required",
+      "draft_precedence": [
+        [
+          "responsibility",
+          "design"
+        ]
+      ]
+    },
+    {
+      "id": "R18",
+      "scenario": "A missing acceptance requirement has not yet been assigned a clarification question.",
+      "requirements": [
+        {
+          "id": "scope",
+          "category": "scope",
+          "text": "Defined project boundaries",
+          "status": "Confirmed"
+        },
+        {
+          "id": "functional",
+          "category": "functional",
+          "text": "Specified core workflow",
+          "status": "Confirmed"
+        },
+        {
+          "id": "budget",
+          "category": "budget",
+          "text": "Agreed maximum expenditure",
+          "status": "Confirmed"
+        },
+        {
+          "id": "deadline",
+          "category": "deadline",
+          "text": "Agreed delivery date",
+          "status": "Confirmed"
+        },
+        {
+          "id": "acceptance",
+          "category": "acceptance",
+          "text": "Agreed acceptance tests",
+          "status": "Missing"
+        },
+        {
+          "id": "responsibility",
+          "category": "responsibility",
+          "text": "Assigned content and decisions owner",
+          "status": "Confirmed"
+        },
+        {
+          "id": "design",
+          "category": "design",
+          "text": "Agreed visual style",
+          "status": "Confirmed"
+        }
+      ],
+      "questions": [],
+      "rejected": false,
+      "draft_gate": "Review required",
+      "draft_precedence": []
+    }
+  ],
+  "draft_readiness_pairs": [
+    {
+      "more_ready": "R03",
+      "less_ready": "R04",
+      "reason": "Design preference is less consequential than unknown project scope."
+    },
+    {
+      "more_ready": "R01",
+      "less_ready": "R02",
+      "reason": "A fully agreed project is more ready than one with unresolved maximum expenditure."
+    },
+    {
+      "more_ready": "R13",
+      "less_ready": "R14",
+      "reason": "Budget resolved while all other decisions unchanged."
+    },
+    {
+      "more_ready": "R15",
+      "less_ready": "R13",
+      "reason": "Remaining visual choice resolved."
+    }
+  ],
+  "review_status": "draft_synthetic_not_independently_reviewed"
+}

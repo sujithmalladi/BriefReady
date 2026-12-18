@@ -1,6 +1,7 @@
 import os
 import json
 import logging
+import re
 
 from pathlib import Path
 from typing import Literal
@@ -600,9 +601,11 @@ def generate_answer_suggestions(
             "A clarification question is required."
         )
 
-    # Only the fixed maximum-budget question uses deterministic templates.
-    # All other questions retain existing AI generation and provider fallback.
-    if normalise_question(question) == "what is your maximum project budget":
+    # Budget ceiling questions use deterministic templates. Currency/payment
+    # method or allocation questions still use the normal provider path.
+    normalized = normalise_question(question)
+    if (re.search(r"\b(?:maximum (?:project )?budget|budget ceiling|spending limit)\b", normalized)
+            and not re.search(r"\b(?:payment method|allocation|breakdown|installments?|instalments?)\b|^(?:what|which) currency\b", normalized)):
         return maximum_budget_suggestions()
 
     context = {

@@ -1,0 +1,18 @@
+{
+  "system": "r2",
+  "label": "v1.0.3-round2",
+  "source_hashes": {
+    "schemas.py": "28ae84350b77243f989c07bf7db9458d87fc2ca0a56ae72e977dcba6e83a161d",
+    "evidence_guard.py": "87d4e52ab2fda9428c87827422ecc3da4f0151628baa18d56ebddb48a8112487",
+    "scope_radar.py": "bedff1df9bc100374daf71ad42af60bd2ca2e4426d168b3ab1ca96a20e33f5af",
+    "domain_templates.py": "3f9dd32a16a3ea13ef3d5839d1baab595102592fdb53df2c666cf2115db727a0",
+    "clarify_loop.py": "a74fa3b28592d95e872e1eb2eedf595a70ee2e6ea1bbad0213cb1d7593e4306d",
+    "decision_assist.py": "9f2f24a78902d2689712f8263b4458c35267aacfbf0def512dba1920f9000e29",
+    "security.py": "491634ae478fc7ffe185673111b33a2c2e78e981856d8b016699a6aeb3b5f926"
+  },
+  "dataset_sha256": "f4d2ff55919efaf0eb2df2659c9cc2fe2fca7becb156bde88c4ec9a328a6c048",
+  "nli_enabled": null,
+  "nli_model_dir": null,
+  "provider": null,
+  "model": null
+}

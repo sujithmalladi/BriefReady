@@ -1,5 +1,8 @@
 import re
 from datetime import date, datetime, timedelta, timezone
+from risk_readiness import refresh_risk_assessment
+from answer_review import review_answer
+from schemas import AnswerReview
 
 from schemas import (
     ScopeReport,
@@ -131,7 +134,8 @@ def _validate_deadline(answer):
 
 def apply_clarification(
     report: ScopeReport,
-    clarification: ClarificationInput
+    clarification: ClarificationInput,
+    *, original_text: str = "", contextual_preflight: bool = False
 ) -> ScopeReport:
 
     # Human approval is mandatory.
@@ -239,6 +243,10 @@ def apply_clarification(
                 "if the client has not decided."
             )
 
+    assessment = review_answer(report, question, target, answer, original_text, _validate_deadline, contextual_preflight=contextual_preflight)
+    if assessment.status == "blocked":
+        raise ValueError(" ".join([assessment.reason, *assessment.conflicts, assessment.follow_up or ""]).strip()[:490])
+
     # Preserve the original report.
     updated_report = report.model_copy(
         deep=True
@@ -261,7 +269,8 @@ def apply_clarification(
             target.evidence_source
         ),
         client_answer=answer,
-        approved=True
+        approved=True,
+        answer_review=assessment
     )
 
     updated_report.clarification_history.append(
@@ -274,6 +283,8 @@ def apply_clarification(
     updated_target.status = "Confirmed"
     updated_target.evidence = answer
     updated_target.evidence_source = "client_answer"
+    # The prior AI verdict does not describe this new human decision.
+    updated_target.semantic_verification = None
 
     # New evidence is not a span in the
     # original client request.
@@ -283,7 +294,7 @@ def apply_clarification(
     updated_target.reason = (
         "Client clarification manually linked "
         "and approved by the user. "
-        "Not automatically semantically verified."
+        "Bounded answer checks applied; full semantic relevance remains subject to human review."
     )
 
     # Remove the resolved question.
@@ -348,4 +359,36 @@ def apply_clarification(
             "Ready for human review"
         )
 
-    return updated_report
+    return refresh_risk_assessment(updated_report)
+
+
+def preview_clarification(report, clarification, *, original_text=""):
+    """Dry run through the exact same approval checks; never mutate the report."""
+    try:
+        updated = apply_clarification(report, clarification.model_copy(update={"approved": True}), original_text=original_text)
+        return updated.clarification_history[-1].answer_review
+    except ValueError as exc:
+        question = next((q for q in report.questions if q.id == clarification.question_id), None)
+        target = next((r for r in report.requirements if question and r.id == question.requirement_id), None)
+        if question and target and target.status != "Confirmed" and clarification.answer.strip() and not _is_non_answer(clarification.answer):
+            assessment = review_answer(report, question, target, clarification.answer.strip(), original_text, _validate_deadline)
+            if assessment.status == "blocked":
+                return assessment
+        return AnswerReview(status="blocked", reason=str(exc), follow_up=question.question if question else None)
+
+
+def apply_clarifications(report, answers, *, original_text=""):
+    """All-or-nothing update; each answer is independently human-approved."""
+    if not 2 <= len(answers) <= 5:
+        raise ValueError("Choose between two and five answers.")
+    if len({a.question_id for a in answers}) != len(answers):
+        raise ValueError("Each question may appear only once in a coordinated update.")
+    # apply_clarification copies the report before mutation. No intermediate
+    # report is stored in the session if a later answer fails.
+    updated = report
+    for index, clarification in enumerate(answers, 1):
+        try:
+            updated = apply_clarification(updated, clarification, original_text=original_text)
+        except ValueError as exc:
+            raise ValueError(f"Answer {index}: {exc}"[:490]) from None
+    return updated

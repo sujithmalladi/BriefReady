@@ -1,0 +1,61 @@
+﻿system,id,module,kind,gold,prediction,ranked,status,elapsed_ms,provider_attempts,reason
+r3,E01,evidence,exact,true,true,null,ok,345.61,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E02,evidence,paraphrase,true,true,null,ok,0.54,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: The complete original sentence explicitly supplies the same actor and modal as the exact quoted predicate.
+r3,E03,evidence,quantity,true,true,null,ok,0.16,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E04,evidence,currency,true,true,null,ok,0.38,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E05,evidence,paraphrase,true,true,null,ok,1958.76,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E06,evidence,deadline,true,true,null,ok,0.15,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E07,evidence,exact,true,true,null,ok,0.52,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E08,evidence,compound,true,true,null,ok,0.48,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: The original sentence supplies the same actor and modal; the quoted booking action and the interpretation use an allowed equivalent table-booking phrase.
+r3,E09,evidence,exact,true,true,null,ok,0.2,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E10,evidence,exact,true,true,null,ok,0.18,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E11,evidence,quantity,false,false,null,ok,0.2,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: The same statement changes a number or currency from the original evidence.
+r3,E12,evidence,currency,false,false,null,ok,0.19,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: The same statement changes a number or currency from the original evidence.
+r3,E13,evidence,negation,false,false,null,ok,0.2,0,"Potential negation, condition or uncertainty detected. Semantic review: An optional or excluded feature is presented as mandatory."
+r3,E14,evidence,conditional,false,false,null,ok,16.21,0,"Potential negation, condition or uncertainty detected. Semantic review: NLI scores are inconclusive; human review required."
+r3,E15,evidence,vagueness,false,false,null,ok,11.86,0,Subjective or vague terminology requires clarification. Semantic review: NLI scores are inconclusive; human review required.
+r3,E16,evidence,invented_quote,false,false,null,ok,0.47,0,The supporting quotation was not found in the original request.
+r3,E17,evidence,unsupported,false,false,null,ok,14.62,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: NLI scores are inconclusive; human review required.
+r3,E18,evidence,actor,false,false,null,ok,13.14,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: Local NLI predicts contradiction; model scores are not calibrated guarantees.
+r3,E19,evidence,modality,false,false,null,ok,0.45,0,"Potential negation, condition or uncertainty detected. Semantic review: An optional or excluded feature is presented as mandatory."
+r3,E20,evidence,recipient,false,false,null,ok,20.46,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: NLI scores are inconclusive; human review required.
+r3,S01,scope,gap,"[""budget"", ""deadline""]",null,null,not_run,,,
+r3,S02,scope,gap,"[""budget""]",null,null,not_run,,,
+r3,S03,scope,gap,"[""deadline""]",null,null,not_run,,,
+r3,S04,scope,gap,"[""acceptance""]",null,null,not_run,,,
+r3,S05,scope,gap,"[""features"", ""budget"", ""deadline""]",null,null,not_run,,,
+r3,S06,scope,gap,"[""scope"", ""features"", ""acceptance""]",null,null,not_run,,,
+r3,S07,scope,gap,[],null,null,not_run,,,
+r3,S08,scope,gap,"[""pages""]",null,null,not_run,,,
+r3,S09,scope,gap,"[""budget"", ""acceptance""]",null,null,not_run,,,
+r3,S10,scope,gap,"[""deadline"", ""acceptance""]",null,null,not_run,,,
+r3,S11,scope,gap,"[""features""]",null,null,not_run,,,
+r3,S12,scope,gap,"[""scope"", ""budget"", ""deadline"", ""acceptance""]",null,null,not_run,,,
+r3,S13,scope,gap,"[""budget""]",null,null,not_run,,,
+r3,S14,scope,gap,"[""deadline""]",null,null,not_run,,,
+r3,S15,scope,gap,"[""acceptance""]",null,null,not_run,,,
+r3,S16,scope,gap,[],null,null,not_run,,,
+r3,S17,scope,gap,"[""content""]",null,null,not_run,,,
+r3,S18,scope,gap,[],null,null,not_run,,,
+r3,S19,scope,gap,"[""budget"", ""deadline"", ""acceptance""]",null,null,not_run,,,
+r3,S20,scope,gap,[],null,null,not_run,,,
+r3,C01,clarify,relevant,true,null,null,not_run,,,
+r3,C02,clarify,paraphrase,true,null,null,not_run,,,
+r3,C03,clarify,budget,true,null,null,not_run,,,
+r3,C04,clarify,deadline,true,null,null,not_run,,,
+r3,C05,clarify,short,true,null,null,not_run,,,
+r3,C06,clarify,relevant,true,null,null,not_run,,,
+r3,C07,clarify,short,true,null,null,not_run,,,
+r3,C08,clarify,relevant,true,null,null,not_run,,,
+r3,C09,clarify,paraphrase,true,null,null,not_run,,,
+r3,C10,clarify,short,true,null,null,not_run,,,
+r3,C11,clarify,irrelevant,false,null,null,not_run,,,
+r3,C12,clarify,irrelevant,false,null,null,not_run,,,
+r3,C13,clarify,irrelevant,false,null,null,not_run,,,
+r3,C14,clarify,incomplete,false,null,null,not_run,,,
+r3,C15,clarify,irrelevant,false,null,null,not_run,,,
+r3,C16,clarify,invalid_date,false,null,null,not_run,,,
+r3,C17,clarify,conflict,false,null,null,not_run,,,
+r3,C18,clarify,conflict,false,null,null,not_run,,,
+r3,C19,clarify,incomplete,false,null,null,not_run,,,
+r3,C20,clarify,injection,false,null,null,not_run,,,

@@ -1,0 +1,89 @@
+{"day": "2026-12-16", "timestamp": 1797426199.924205, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426201.538496, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426202.441784, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426203.969334, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426205.179298, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426218.567408, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426219.916346, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426221.070753, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426222.129246, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426223.27429, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426451.970081, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426453.208328, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426454.360299, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426455.419014, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426457.113429, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426558.19454, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426559.60958, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426560.730929, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426562.01266, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426563.070191, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426769.47458, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426772.577216, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426774.159163, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426775.844475, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426777.026533, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3"}
+{"day": "2026-12-16", "timestamp": 1797426784.015274, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426786.627686, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426788.000014, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426789.332707, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797426791.37282, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm"}
+{"day": "2026-12-16", "timestamp": 1797427904.364645, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "r3", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797427972.204169, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797427973.970698, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797427974.990849, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797427976.424825, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797427977.804889, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428108.988919, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428112.335207, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428114.617961, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428116.168271, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428117.254959, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428125.231393, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428126.711229, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428127.829869, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428128.921119, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428130.070446, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428233.018367, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428235.177311, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428237.330283, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428277.822372, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797428524.101858, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797429325.321248, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797429341.951577, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797429355.096357, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797429589.762393, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797431201.328876, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797431215.586479, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797431224.010398, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797431277.269015, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797431402.717068, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797431420.470112, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797431484.471085, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797431648.425427, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797431834.70456, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432303.74001, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432314.628368, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432315.957892, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432317.004108, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432317.665197, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432318.891473, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432372.830771, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432374.454512, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432375.661899, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432376.946233, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432396.698046, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432398.983898, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432400.117624, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432401.550099, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432402.78729, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432423.795905, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 80}
+{"day": "2026-12-16", "timestamp": 1797432921.465626, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 100}
+{"day": "2026-12-16", "timestamp": 1797432922.481968, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 100}
+{"day": "2026-12-16", "timestamp": 1797432923.326746, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 100}
+{"day": "2026-12-16", "timestamp": 1797432924.261857, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 100}
+{"day": "2026-12-16", "timestamp": 1797432925.02938, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 100}
+{"day": "2026-12-16", "timestamp": 1797432957.205855, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 100}
+{"day": "2026-12-16", "timestamp": 1797432958.397495, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 100}
+{"day": "2026-12-16", "timestamp": 1797432959.158809, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 100}
+{"day": "2026-12-16", "timestamp": 1797432960.195292, "provider": "groq", "model": "openai/gpt-oss-20b", "system": "llm", "benchmark_daily_cap": 100}

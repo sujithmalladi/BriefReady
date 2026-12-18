@@ -233,3 +233,23 @@ __pycache__/
 node_modules/
 dist/
 .pytest_cache/
+
+.venv313/
+
+
+
+
+# BriefReady temporary development files
+*.bak
+*.sqlite3
+*.sqlite3-*
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Completed development patch packages
+/c05_patch/
+/evidence_patch/
+
+# Abandoned email integration documentation
+/GOOGLE_EMAIL_SETUP.txt
+/README_FALLBACK.txt

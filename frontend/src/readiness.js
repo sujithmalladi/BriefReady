@@ -27,7 +27,7 @@ export function deriveReadiness(report, originalText) {
   const resolved = history.length
   const critical = report.questions.filter(item => item.critical).length
   const priority = {High: 3, Medium: 2, Low: 1}
-  const nextQuestion = [...report.questions].sort((a,b) => Number(Boolean(b.critical)) - Number(Boolean(a.critical)) || (priority[b.priority] || 0) - (priority[a.priority] || 0))[0] || null
+  const nextQuestion = [...report.questions].sort((a,b) => Number(Boolean(b.critical)) - Number(Boolean(a.critical)) || (b.risk?.score ?? 0) - (a.risk?.score ?? 0) || (priority[b.priority] || 0) - (priority[a.priority] || 0))[0] || null
   const covered = original + approved
   const total = requirements.length
   const percent = (n,d) => d ? Math.round(n / d * 1000) / 10 : 0

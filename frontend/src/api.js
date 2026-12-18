@@ -1,3 +1,4 @@
+import { authHeaders } from "./workspaceAuth.mjs"
 const API_BASE = (import.meta.env?.VITE_API_BASE_URL || '/api').replace(/\/$/, '')
 const REQUEST_TIMEOUT_MS = 150000
 
@@ -16,7 +17,7 @@ export function isUncertainWrite(error) {
 
 const isText = value => typeof value === 'string'
 const isRecord = value => Boolean(value && typeof value === 'object' && !Array.isArray(value))
-function validateReport(data) {
+export function validateReport(data) {
   const report = data?.report
   const counts = ['confirmed_count', 'unclear_count', 'missing_count']
   const valid = isRecord(data) && ['session_id', 'project_name', 'project_type', 'original_text', 'brief', 'questions_text'].every(k => isText(data[k])) && data.session_id.length > 0 && ['AI', 'Manual'].includes(data.mode) && isRecord(report) && counts.every(k => Number.isInteger(report[k]) && report[k] >= 0) && Number.isFinite(report.completeness_score) && report.completeness_score >= 0 && report.completeness_score <= 100 && isText(report.readiness_status) && Array.isArray(report.requirements) && report.requirements.every(r => isRecord(r) && ['id','category','requirement','reason'].every(k => isText(r[k])) && ['Confirmed','Unclear','Missing'].includes(r.status)) && Array.isArray(report.questions) && report.questions.every(q => isRecord(q) && ['id','requirement_id','question','reason','priority'].every(k => isText(q[k])) && ['High','Medium','Low'].includes(q.priority) && typeof q.critical === 'boolean') && Array.isArray(report.clarification_history) && report.clarification_history.every(h => isRecord(h) && ['question_id','requirement_id','question','previous_requirement','previous_status','client_answer'].every(k => isText(h[k])) && typeof h.approved === 'boolean') && Array.isArray(report.critical_blockers) && report.critical_blockers.every(isText) && (report.rejected_suggestions == null || (Array.isArray(report.rejected_suggestions) && report.rejected_suggestions.every(isRecord))) && Array.isArray(data.checklist) && data.checklist.every(t => isRecord(t) && isText(t.id) && isText(t.task))
@@ -31,7 +32,7 @@ async function request(path, options = {}, reportResponse = false, expectedSessi
   try {
     const response = await fetch(`${API_BASE}${path}`, {
       ...options,
-      headers: {'Content-Type': 'application/json', ...options.headers},
+      headers: {'Content-Type': 'application/json', ...authHeaders(), ...options.headers},
       signal: controller.signal,
       cache: 'no-store',
     })
@@ -86,3 +87,14 @@ export function getSession(sessionId) {
   return request(`/session/${encodeURIComponent(sessionId)}`, {method: 'GET'}, true, sessionId)
 }
 export const suggestAnswers = generateSuggestions
+
+
+export async function reviewClarification(sessionId, questionId, answer) {
+  const data = await request(`/clarify-review/${encodeURIComponent(sessionId)}`, {method: 'POST', body: JSON.stringify({question_id: questionId, answer, approved: false})})
+  if (!['passed', 'review', 'blocked'].includes(data.status) || typeof data.reason !== 'string' || !Array.isArray(data.conflicts) || !data.conflicts.every(isText) || !Array.isArray(data.affected_categories) || !data.affected_categories.every(isText) || (data.follow_up != null && !isText(data.follow_up))) throw new ApiError('The server returned an incomplete answer review.', 'INVALID_RESPONSE')
+  return data
+}
+
+export function clarifyBatch(sessionId, answers) {
+  return request(`/clarify-batch/${encodeURIComponent(sessionId)}`, {method: 'POST', body: JSON.stringify({answers})}, true, sessionId)
+}

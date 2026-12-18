@@ -1,0 +1,22 @@
+{
+  "system": "r3",
+  "label": "r3-corrected-clarify-v1",
+  "source_hashes": {
+    "schemas.py": "e6dfef737490b0c4114bfda1f5e79eee0f3ade020c759e8c237f831d5a0bd03f",
+    "evidence_guard.py": "daa8e41387a936dd37377925109279900b0f0ad9e5cd0a9c776f1b32ca7f2339",
+    "semantic_verifier.py": "fbf07427bf7e5e833687158754bc2f462744b5704207aa7eb7314e8ac3d07a71",
+    "scope_radar.py": "d53ffb2849dcc71aeceeaec06e5d08717456c3ebbe0001a7f1a250183096ee39",
+    "domain_templates.py": "3f9dd32a16a3ea13ef3d5839d1baab595102592fdb53df2c666cf2115db727a0",
+    "risk_readiness.py": "bde683b56abbc37c2f744f5b999e335934d54555d5819bc777a467089d1662e4",
+    "clarify_loop.py": "d2413c4910e450379e3b7059672a9bbb783e9760cac39daa507f55bd5b19d2ca",
+    "answer_review.py": "eafe85d5bfecb6ac8fd3baa3b851feaa38531a207fae85d285a0e6ece7e7f894",
+    "contextual_answer.py": "6742b866913d457ef8cf05a26e3cebf57917153f0c6235a41a50cc1469cf6b41",
+    "decision_assist.py": "b5347953c65cd9c87a137ba766fc86027f53b9612177190a624a86475b6745d8",
+    "security.py": "4866422f3da8189365271b3393c87963e4a4c1e95899e3638dbb5cd2b72ed54f"
+  },
+  "dataset_sha256": "f4d2ff55919efaf0eb2df2659c9cc2fe2fca7becb156bde88c4ec9a328a6c048",
+  "nli_enabled": "1",
+  "nli_model_dir": null,
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b"
+}

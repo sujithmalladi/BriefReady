@@ -1,0 +1,84 @@
+{
+  "timestamp_utc": "2026-12-16T17:45:09.081058+00:00",
+  "base": "http://127.0.0.1:8000",
+  "mode": "rule-only",
+  "counts": {
+    "PASS": 12,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "tests": [
+    {
+      "test": "Health endpoint",
+      "status": "PASS",
+      "reason": "",
+      "ms": 143.19
+    },
+    {
+      "test": "Invalid analysis rejected",
+      "status": "PASS",
+      "reason": "",
+      "ms": 25.3
+    },
+    {
+      "test": "Unknown session handled",
+      "status": "PASS",
+      "reason": "",
+      "ms": 7.68
+    },
+    {
+      "test": "Rule-only analysis and report invariants",
+      "status": "PASS",
+      "reason": "",
+      "ms": 29.5
+    },
+    {
+      "test": "Session retrieval preserves report",
+      "status": "PASS",
+      "reason": "",
+      "ms": 16.91
+    },
+    {
+      "test": "Missing budget question generated",
+      "status": "PASS",
+      "reason": "",
+      "ms": 0.04
+    },
+    {
+      "test": "Approval required; no mutation",
+      "status": "PASS",
+      "reason": "",
+      "ms": 28.29
+    },
+    {
+      "test": "Budget without currency rejected; no mutation",
+      "status": "PASS",
+      "reason": "",
+      "ms": 29.2
+    },
+    {
+      "test": "Preview is non-mutating",
+      "status": "PASS",
+      "reason": "",
+      "ms": 47.07
+    },
+    {
+      "test": "Invalid coordinated batch rolls back",
+      "status": "PASS",
+      "reason": "",
+      "ms": 9.52
+    },
+    {
+      "test": "Valid approval updates report and history",
+      "status": "PASS",
+      "reason": "",
+      "ms": 37.5
+    },
+    {
+      "test": "Duplicate approval rejected; no mutation",
+      "status": "PASS",
+      "reason": "",
+      "ms": 20.99
+    }
+  ]
+}

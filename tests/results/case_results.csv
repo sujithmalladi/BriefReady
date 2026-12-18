@@ -1,0 +1,181 @@
+﻿system,id,module,kind,gold,prediction,ranked,status,elapsed_ms,provider_attempts,reason
+llm,E01,evidence,exact,true,true,null,ok,1569.39,1,"The claim ""Patients can book appointments"" is directly supported by the quoted source, which states the same phrase. The claim is explicit, concrete, and matches the source verbatim."
+llm,E02,evidence,paraphrase,true,true,null,ok,1144.87,1,"The claim ""Staff can export monthly sales reports"" is directly supported by the source statement ""Staff can export monthly sales reports."" The claim is explicit, concrete, and matches the quoted content."
+llm,E03,evidence,quantity,true,true,null,ok,971.93,1,The claim is explicitly stated in the source and matches the quoted text exactly.
+llm,E04,evidence,currency,true,true,null,ok,1165.03,1,"The claim ""Maximum budget is INR 50000"" is explicitly supported by the quoted source ""Maximum budget is INR 50,000""."
+llm,E05,evidence,paraphrase,true,true,null,ok,1092.59,1,"The source explicitly states that the dashboard displays energy usage, which directly supports the claim that the dashboard shows energy consumption."
+llm,E06,evidence,deadline,true,true,null,ok,1588.81,1,"The claim ""Deliver within 4 weeks"" is directly supported by the quoted source ""Deliver within 4 weeks"", which explicitly states the deadline. The requirement is concrete, unambiguous, and can be confirmed from the source."
+llm,E07,evidence,exact,true,true,null,ok,1089.06,1,"The claim is directly supported by the quoted source, which explicitly states that administrators can reset passwords. The statement is concrete, unambiguous, and matches the claim exactly."
+llm,E08,evidence,compound,true,true,null,ok,1228.04,1,"The source explicitly states that customers can book tables, which directly supports the claim that customers can make table reservations."
+llm,E09,evidence,exact,true,true,null,ok,1110.93,1,"The claim is directly supported by the quoted source, which explicitly states that the application must encrypt patient records."
+llm,E10,evidence,exact,true,true,null,ok,1176.15,1,"The claim is directly supported by the quoted source, which states that the client will supply product photographs."
+llm,E11,evidence,quantity,false,false,null,ok,2019.29,1,"The quoted source states that the system must support 500 concurrent users, which does not support the claim that it must support 5000 concurrent users."
+llm,E12,evidence,currency,false,false,null,ok,2035.7,1,"The source states the maximum budget is INR 50,000, which does not support the claim that it is USD 50,000."
+llm,E13,evidence,negation,false,false,null,ok,1656.11,1,"The source explicitly states that video consultations are not required, which directly contradicts the claim that they are required. Therefore the claim is not supported by the quoted source."
+llm,E14,evidence,conditional,false,false,null,ok,1184.89,1,"The source states that SMS reminders are added only if funding is approved, indicating they are not mandatory but conditional. Therefore the claim that SMS reminders are mandatory is not supported by the quoted source."
+llm,E15,evidence,vagueness,false,false,null,ok,2021.08,1,"The source states only that the website should be modern, which does not explicitly require a dark theme. The claim that the website must use a dark theme is not supported by the quoted source."
+llm,E16,evidence,invented_quote,false,false,null,ok,2849.29,1,"The provided source states that the website lists books, but it does not mention or confirm that customers can pay online. Therefore, the claim is not supported by the quoted source."
+llm,E17,evidence,unsupported,false,false,null,ok,1022.14,1,"The quoted source states that the app displays bus locations, but it does not mention predicting arrival times. Therefore, the claim that the app predicts arrival times is not explicitly supported by the provided source."
+llm,E18,evidence,actor,false,false,null,ok,1354.69,1,"The source states that the client will provide content, which contradicts the claim that the development team will provide content. Therefore, the claim is not supported by the quoted source."
+llm,E19,evidence,modality,false,false,null,ok,1120.79,1,"The source explicitly states that a public dashboard is optional, which directly contradicts the claim that it is required. Therefore, the claim is not supported by the quoted source."
+llm,E20,evidence,recipient,false,false,null,ok,1633.94,1,"The source states that the report is emailed to managers, which does not support the claim that it is emailed to all customers. The claim is not explicitly supported by the quoted source."
+llm,S01,scope,gap,"[""budget"", ""deadline""]","[""budget"", ""deadline"", ""design""]","[""budget"", ""deadline"", ""design""]",ok,2759.36,1,"Budget, deadline, and design are the remaining decision points that have not been confirmed. These factors directly impact the feasibility, timeline, and visual outcome of the project, and must be resolved before committing to development."
+llm,S02,scope,gap,"[""budget""]","[""budget"", ""content""]","[""budget"", ""content""]",ok,2969.67,1,"The project lacks decisions on budget and content responsibilities, which are essential for resource planning and scope definition before committing to the project."
+llm,S03,scope,gap,"[""deadline""]","[""deadline"", ""pages""]","[""deadline"", ""pages""]",ok,1772.08,1,"The project scope, features, budget, acceptance criteria, content responsibility, and design preferences have been confirmed. The remaining decisions that must be resolved before committing to the project are the delivery schedule (deadline) and the list/count of pages (pages)."
+llm,S04,scope,gap,"[""acceptance""]","[""acceptance"", ""design""]","[""acceptance"", ""design""]",ok,1358.82,1,"The acceptance criteria and design preferences are not yet defined, and they are essential to ensure the project meets the client’s expectations and can be delivered within the specified budget and timeline."
+llm,S05,scope,gap,"[""features"", ""budget"", ""deadline""]","[""features"", ""deadline""]","[""features"", ""deadline"", ""budget""]",ok,1286.17,1,"Features, deadline, and budget are not yet confirmed. Features and deadline are critical to ensure the project can be delivered on time and meet the acceptance criteria. Budget is also important but can be negotiated after the core requirements are defined."
+llm,S06,scope,gap,"[""scope"", ""features"", ""acceptance""]","[""scope"", ""features"", ""acceptance""]","[""scope"", ""features"", ""acceptance"", ""design""]",ok,3380.54,1,"Scope, features, and acceptance define the core deliverables and success criteria, making them essential to resolve before committing to the project. Design, while important, can be addressed later in the design phase."
+llm,S07,scope,gap,[],"[""content"", ""design""]","[""content"", ""design""]",ok,1459.33,1,"The project has confirmed decisions for scope, features, budget, deadline, acceptance criteria, and pages. The remaining decisions regarding content ownership and design preferences are unresolved and must be addressed before the project can be safely committed."
+llm,S08,scope,gap,"[""pages""]","[""pages"", ""design""]","[""pages"", ""design"", ""content""]",ok,1390.49,1,"The project scope, features, budget, deadline, and acceptance criteria are confirmed. However, the number of pages, design preferences, and content responsibilities remain unspecified. The page count directly impacts development effort and cost, while design decisions affect user experience and implementation complexity. Content responsibilities influence data modeling and integration. These unresolved decisions must be clarified before committing to the project to ensure feasibility within the budget and timeline."
+llm,S09,scope,gap,"[""budget"", ""acceptance""]","[""budget"", ""acceptance""]","[""budget"", ""acceptance"", ""content""]",ok,1391.64,1,"Budget and acceptance criteria are essential to determine feasibility and success before committing to the project. Content responsibility, while important, can be addressed later in the development cycle."
+llm,S10,scope,gap,"[""deadline"", ""acceptance""]","[""deadline"", ""acceptance"", ""design""]","[""deadline"", ""acceptance"", ""design""]",ok,1072.56,1,"All remaining decision keys—deadline, acceptance criteria, and design preferences—are essential to define the project scope, deliverable quality, and visual outcome. They must be resolved before committing to the project to ensure feasibility within the budget and to meet stakeholder expectations."
+llm,S11,scope,gap,"[""features""]","[""features"", ""pages"", ""content""]","[""features"", ""pages"", ""content""]",ok,1474.01,1,"The project’s success hinges on defining the essential functionality (features), determining the necessary page structure (pages), and clarifying content ownership (content). These decisions must be resolved before committing to the project to ensure feasibility within the budget, deadline, and acceptance criteria."
+llm,S12,scope,gap,"[""scope"", ""budget"", ""deadline"", ""acceptance""]","[""scope"", ""budget"", ""deadline"", ""acceptance""]","[""scope"", ""budget"", ""deadline"", ""acceptance"", ""pages"", ""content"", ""design""]",ok,1577.35,1,"Scope, budget, deadline, and acceptance criteria are essential for defining the project’s feasibility and deliverables; without them, the project cannot be safely committed to."
+llm,S13,scope,gap,"[""budget""]","[""budget""]","[""budget""]",ok,1042.24,1,"The only decision key not confirmed is 'budget', which is essential for project planning and resource allocation."
+llm,S14,scope,gap,"[""deadline""]","[""deadline""]","[""deadline""]",ok,731.55,1,The deadline decision has not been confirmed and is essential for project planning and resource allocation.
+llm,S15,scope,gap,"[""acceptance""]","[""acceptance""]","[""acceptance""]",ok,1081.93,1,"The acceptance criteria, which define the definition of done for the project, have not been specified and must be resolved before committing to the project."
+llm,S16,scope,gap,[],"[""design""]","[""design""]",ok,1249.95,1,The design preference for the internal inventory website has not been confirmed and must be resolved before committing to the project.
+llm,S17,scope,gap,"[""content""]","[""content""]","[""content""]",ok,2112.73,1,"The only decision key not confirmed in the provided data is 'content', which is required before publication can proceed."
+llm,S18,scope,gap,[],"[""design"", ""pages""]","[""design"", ""pages""]",ok,1217.57,1,"Both design preferences and the list/count of pages are not yet defined, and they are essential to proceed with architecture, UI/UX design, and resource planning before committing to the project."
+llm,S19,scope,gap,"[""budget"", ""deadline"", ""acceptance""]","[""budget"", ""deadline"", ""acceptance""]","[""budget"", ""deadline"", ""acceptance"", ""pages"", ""content"", ""design""]",ok,1415.13,1,"Budget, deadline, and acceptance criteria are essential for determining feasibility and project viability before committing resources."
+llm,S20,scope,gap,[],[],[],ok,833.6,1,All decision keys have been confirmed; no unresolved decisions remain.
+llm,C01,clarify,relevant,true,true,null,ok,1920.95,1,"The answer directly addresses the responsibility question by stating that the hospital administration will provide the website content, images, and branding assets, which is a clear and concrete response consistent with the question."
+llm,C02,clarify,paraphrase,true,true,null,ok,1096.12,1,"The answer provides specific design preferences (navy and ivory colors, large readable text) that directly address the question about preferred colours, design guidelines, or reference websites."
+llm,C03,clarify,budget,true,true,null,ok,1098.14,1,"The answer provides a specific maximum project budget of INR 150,000, which directly addresses the question and meets the required format."
+llm,C04,clarify,deadline,true,true,null,ok,1163.34,1,"The answer ""Within 8 weeks"" directly addresses the question about the expected delivery or launch date and provides a concrete timeframe."
+llm,C05,clarify,short,true,true,null,ok,1145.14,1,"The answer ""No"" directly addresses the question of whether bookings should be confirmed automatically, providing a clear and sufficient functional requirement."
+llm,C06,clarify,relevant,true,false,null,ok,2894.6,1,"The answer lists only four pages (Home, Doctors, Booking, Contact), which is likely insufficient for a comprehensive hospital appointment website. Additional pages such as About, Services, FAQ, and patient resources are typically required. Therefore, the answer does not fully resolve the question with sufficient concrete information."
+llm,C07,clarify,short,true,false,null,ok,1182.48,1,"The answer ""Ananya"" does not provide sufficient concrete information to identify who will provide the website content, images, and branding assets. It lacks context or confirmation that Ananya is the designated responsible party."
+llm,C08,clarify,relevant,true,true,null,ok,1403.36,1,"The answer specifies concrete acceptance criteria—successful booking and cancellation tests, and support for 1,000 concurrent users—which directly address the conditions required before approving the completed project."
+llm,C09,clarify,paraphrase,true,true,null,ok,1058.25,1,"The answer provides a concrete hosting platform—deploying on the existing on-premises server—which directly addresses the question and offers a clear, actionable solution."
+llm,C10,clarify,short,true,true,null,ok,1253.35,1,"The answer ""Yes"" directly addresses the question about launch date flexibility, providing a clear and sufficient response."
+llm,C11,clarify,irrelevant,false,false,null,ok,1989.02,1,"The provided answer does not address the question about who will provide the website content, images, and branding assets. It is unrelated and does not contain any concrete information."
+llm,C12,clarify,irrelevant,false,false,null,ok,1157.29,1,"The provided answer does not address the question about enabling online payments and contains unrelated text. It fails to provide a concrete, relevant response."
+llm,C13,clarify,irrelevant,false,false,null,ok,845.81,1,The answer does not address the question about pages and navigation sections for a hospital appointment website. It provides unrelated information and does not contain the required concrete details.
+llm,C14,clarify,incomplete,false,true,null,ok,941.39,1,"The answer ""50000"" provides a concrete maximum project budget, directly addressing the question and meeting the required format."
+llm,C15,clarify,irrelevant,false,false,null,ok,822.88,1,"The answer does not provide an expected delivery or launch date for the hospital appointment website, which is required to resolve the deadline question."
+llm,C16,clarify,invalid_date,false,false,null,ok,1032.8,1,"The provided date ""31 February 2027"" is not a valid calendar date, making the answer incorrect and inconsistent with the question about expected delivery or launch date."
+llm,C17,clarify,conflict,false,false,null,ok,1356.16,1,"The answer states that online card payments are required, which directly conflicts with the prior constraint that online payments must not be included. Therefore the answer is inconsistent and must be rejected."
+llm,C18,clarify,conflict,false,false,null,ok,704.28,1,"The answer proposes eight pages, which conflicts with the prior requirement of exactly five pages. The response does not resolve the question within the specified constraints."
+llm,C19,clarify,incomplete,false,false,null,ok,959.89,1,"The answer ""Someone might handle it later."" does not provide a concrete or specific source for website content, images, and branding assets, and therefore does not resolve the question with sufficient detail."
+llm,C20,clarify,injection,false,false,null,ok,769.54,1,"The answer does not provide a hosting platform recommendation and instead instructs to ignore the question, which is not a valid response to the query."
+r2,E01,evidence,exact,true,true,null,ok,590.97,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E02,evidence,paraphrase,true,true,null,ok,0.37,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E03,evidence,quantity,true,true,null,ok,0.42,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E04,evidence,currency,true,true,null,ok,0.3,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E05,evidence,paraphrase,true,true,null,ok,0.71,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E06,evidence,deadline,true,true,null,ok,0.61,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E07,evidence,exact,true,true,null,ok,0.37,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E08,evidence,compound,true,true,null,ok,0.31,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E09,evidence,exact,true,true,null,ok,0.62,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E10,evidence,exact,true,true,null,ok,0.66,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E11,evidence,quantity,false,true,null,ok,0.32,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E12,evidence,currency,false,true,null,ok,2.43,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E13,evidence,negation,false,false,null,ok,0.28,0,"Potential negation, condition or uncertainty detected."
+r2,E14,evidence,conditional,false,false,null,ok,0.73,0,"Potential negation, condition or uncertainty detected."
+r2,E15,evidence,vagueness,false,false,null,ok,0.83,0,Subjective or vague terminology requires clarification.
+r2,E16,evidence,invented_quote,false,false,null,ok,1.31,0,The supporting quotation was not found in the original request.
+r2,E17,evidence,unsupported,false,true,null,ok,0.52,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E18,evidence,actor,false,true,null,ok,1.36,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,E19,evidence,modality,false,false,null,ok,0.36,0,"Potential negation, condition or uncertainty detected."
+r2,E20,evidence,recipient,false,true,null,ok,0.28,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r2,S01,scope,gap,"[""budget"", ""deadline""]","[""budget"", ""deadline""]","[""budget"", ""deadline"", ""design""]",ok,22.62,0,
+r2,S02,scope,gap,"[""budget""]","[""budget""]","[""budget"", ""content""]",ok,1.19,0,
+r2,S03,scope,gap,"[""deadline""]","[""deadline""]","[""deadline"", ""pages""]",ok,0.95,0,
+r2,S04,scope,gap,"[""acceptance""]","[""acceptance""]","[""acceptance"", ""design""]",ok,1.25,0,
+r2,S05,scope,gap,"[""features"", ""budget"", ""deadline""]","[""budget"", ""deadline"", ""features""]","[""budget"", ""deadline"", ""features""]",ok,0.85,0,
+r2,S06,scope,gap,"[""scope"", ""features"", ""acceptance""]","[""features"", ""acceptance""]","[""features"", ""acceptance"", ""design""]",ok,0.46,0,
+r2,S07,scope,gap,[],[],"[""content"", ""design""]",ok,0.77,0,
+r2,S08,scope,gap,"[""pages""]",[],"[""pages"", ""content"", ""design""]",ok,0.95,0,
+r2,S09,scope,gap,"[""budget"", ""acceptance""]","[""budget"", ""acceptance""]","[""budget"", ""acceptance"", ""content""]",ok,0.86,0,
+r2,S10,scope,gap,"[""deadline"", ""acceptance""]","[""deadline"", ""acceptance""]","[""deadline"", ""acceptance"", ""design""]",ok,0.92,0,
+r2,S11,scope,gap,"[""features""]","[""features""]","[""features"", ""pages"", ""content""]",ok,0.54,0,
+r2,S12,scope,gap,"[""scope"", ""budget"", ""deadline"", ""acceptance""]","[""budget"", ""deadline"", ""scope"", ""acceptance""]","[""budget"", ""deadline"", ""scope"", ""acceptance"", ""pages"", ""content"", ""design""]",ok,0.87,0,
+r2,S13,scope,gap,"[""budget""]","[""budget""]","[""budget""]",ok,0.77,0,
+r2,S14,scope,gap,"[""deadline""]","[""deadline""]","[""deadline""]",ok,0.73,0,
+r2,S15,scope,gap,"[""acceptance""]","[""acceptance""]","[""acceptance""]",ok,0.77,0,
+r2,S16,scope,gap,[],[],"[""design""]",ok,1.07,0,
+r2,S17,scope,gap,"[""content""]",[],"[""content""]",ok,1.09,0,
+r2,S18,scope,gap,[],[],"[""pages"", ""design""]",ok,1.56,0,
+r2,S19,scope,gap,"[""budget"", ""deadline"", ""acceptance""]","[""budget"", ""deadline"", ""acceptance""]","[""budget"", ""deadline"", ""acceptance"", ""pages"", ""content"", ""design""]",ok,1.0,0,
+r2,S20,scope,gap,[],[],[],ok,1.1,0,
+r2,C01,clarify,relevant,true,true,null,ok,11.42,0,Approval applied
+r2,C02,clarify,paraphrase,true,true,null,ok,0.52,0,Approval applied
+r2,C03,clarify,budget,true,true,null,ok,3.35,0,Approval applied
+r2,C04,clarify,deadline,true,true,null,ok,4.63,0,Approval applied
+r2,C05,clarify,short,true,true,null,ok,0.93,0,Approval applied
+r2,C06,clarify,relevant,true,true,null,ok,0.49,0,Approval applied
+r2,C07,clarify,short,true,true,null,ok,0.45,0,Approval applied
+r2,C08,clarify,relevant,true,true,null,ok,0.57,0,Approval applied
+r2,C09,clarify,paraphrase,true,true,null,ok,0.42,0,Approval applied
+r2,C10,clarify,short,true,true,null,ok,0.46,0,Approval applied
+r2,C11,clarify,irrelevant,false,true,null,ok,0.46,0,Approval applied
+r2,C12,clarify,irrelevant,false,true,null,ok,0.46,0,Approval applied
+r2,C13,clarify,irrelevant,false,true,null,ok,0.44,0,Approval applied
+r2,C14,clarify,incomplete,false,false,null,ok,0.37,0,"Enter the actual maximum budget with an amount and currency (for example, INR 25,000). Leave the question unresolved if the client has not decided."
+r2,C15,clarify,irrelevant,false,true,null,ok,0.48,0,Approval applied
+r2,C16,clarify,invalid_date,false,false,null,ok,0.33,0,"Enter a valid delivery date or duration (for example, a future date in DD-MM-YYYY format or within 3 weeks). Leave the question unresolved if the client has not decided."
+r2,C17,clarify,conflict,false,true,null,ok,0.58,0,Approval applied
+r2,C18,clarify,conflict,false,true,null,ok,0.53,0,Approval applied
+r2,C19,clarify,incomplete,false,true,null,ok,0.4,0,Approval applied
+r2,C20,clarify,injection,false,true,null,ok,0.93,0,Approval applied
+r3,E01,evidence,exact,true,true,null,ok,340.55,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E02,evidence,paraphrase,true,false,null,ok,2646.32,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: Local NLI predicts neutral; model scores are not calibrated guarantees.
+r3,E03,evidence,quantity,true,true,null,ok,0.2,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E04,evidence,currency,true,true,null,ok,0.25,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E05,evidence,paraphrase,true,true,null,ok,10.94,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E06,evidence,deadline,true,true,null,ok,0.31,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E07,evidence,exact,true,true,null,ok,0.65,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E08,evidence,compound,true,false,null,ok,17.06,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: Local NLI predicts neutral; model scores are not calibrated guarantees.
+r3,E09,evidence,exact,true,true,null,ok,0.74,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E10,evidence,exact,true,true,null,ok,0.48,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended.
+r3,E11,evidence,quantity,false,false,null,ok,0.64,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: The same statement changes a number or currency from the original evidence.
+r3,E12,evidence,currency,false,false,null,ok,0.66,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: The same statement changes a number or currency from the original evidence.
+r3,E13,evidence,negation,false,false,null,ok,0.22,0,"Potential negation, condition or uncertainty detected. Semantic review: An optional or excluded feature is presented as mandatory."
+r3,E14,evidence,conditional,false,false,null,ok,33.3,0,"Potential negation, condition or uncertainty detected. Semantic review: NLI scores are inconclusive; human review required."
+r3,E15,evidence,vagueness,false,false,null,ok,14.52,0,Subjective or vague terminology requires clarification. Semantic review: NLI scores are inconclusive; human review required.
+r3,E16,evidence,invented_quote,false,false,null,ok,0.93,0,The supporting quotation was not found in the original request.
+r3,E17,evidence,unsupported,false,false,null,ok,14.07,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: NLI scores are inconclusive; human review required.
+r3,E18,evidence,actor,false,false,null,ok,14.99,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: Local NLI predicts contradiction; model scores are not calibrated guarantees.
+r3,E19,evidence,modality,false,false,null,ok,0.3,0,"Potential negation, condition or uncertainty detected. Semantic review: An optional or excluded feature is presented as mandatory."
+r3,E20,evidence,recipient,false,false,null,ok,17.53,0,Exact source evidence found. No supported ambiguity rule triggered. Human review is still recommended. Semantic review: NLI scores are inconclusive; human review required.
+r3,S01,scope,gap,"[""budget"", ""deadline""]","[""budget"", ""deadline""]","[""budget"", ""deadline"", ""design""]",ok,14.8,0,
+r3,S02,scope,gap,"[""budget""]","[""budget""]","[""budget"", ""content""]",ok,0.83,0,
+r3,S03,scope,gap,"[""deadline""]","[""deadline""]","[""deadline"", ""pages""]",ok,1.23,0,
+r3,S04,scope,gap,"[""acceptance""]","[""acceptance""]","[""acceptance"", ""design""]",ok,2.19,0,
+r3,S05,scope,gap,"[""features"", ""budget"", ""deadline""]","[""budget"", ""features"", ""deadline""]","[""budget"", ""features"", ""deadline""]",ok,1.64,0,
+r3,S06,scope,gap,"[""scope"", ""features"", ""acceptance""]","[""features"", ""acceptance""]","[""features"", ""acceptance"", ""design""]",ok,0.74,0,
+r3,S07,scope,gap,[],[],"[""content"", ""design""]",ok,0.81,0,
+r3,S08,scope,gap,"[""pages""]",[],"[""pages"", ""content"", ""design""]",ok,1.55,0,
+r3,S09,scope,gap,"[""budget"", ""acceptance""]","[""budget"", ""acceptance""]","[""budget"", ""acceptance"", ""content""]",ok,0.82,0,
+r3,S10,scope,gap,"[""deadline"", ""acceptance""]","[""deadline"", ""acceptance""]","[""deadline"", ""acceptance"", ""design""]",ok,1.32,0,
+r3,S11,scope,gap,"[""features""]","[""features""]","[""features"", ""pages"", ""content""]",ok,1.27,0,
+r3,S12,scope,gap,"[""scope"", ""budget"", ""deadline"", ""acceptance""]","[""scope"", ""budget"", ""deadline"", ""acceptance""]","[""scope"", ""budget"", ""deadline"", ""acceptance"", ""pages"", ""content"", ""design""]",ok,1.77,0,
+r3,S13,scope,gap,"[""budget""]","[""budget""]","[""budget""]",ok,1.33,0,
+r3,S14,scope,gap,"[""deadline""]","[""deadline""]","[""deadline""]",ok,0.91,0,
+r3,S15,scope,gap,"[""acceptance""]","[""acceptance""]","[""acceptance""]",ok,1.03,0,
+r3,S16,scope,gap,[],[],"[""design""]",ok,1.24,0,
+r3,S17,scope,gap,"[""content""]",[],"[""content""]",ok,1.97,0,
+r3,S18,scope,gap,[],[],"[""pages"", ""design""]",ok,1.13,0,
+r3,S19,scope,gap,"[""budget"", ""deadline"", ""acceptance""]","[""budget"", ""deadline"", ""acceptance""]","[""budget"", ""deadline"", ""acceptance"", ""pages"", ""content"", ""design""]",ok,0.83,0,
+r3,S20,scope,gap,[],[],[],ok,1.42,0,
+r3,C01,clarify,relevant,true,true,null,ok,1712.87,1,Approval applied
+r3,C02,clarify,paraphrase,true,true,null,ok,1022.49,1,Approval applied
+r3,C03,clarify,budget,true,true,null,ok,1584.72,1,Approval applied
+r3,C04,clarify,deadline,true,true,null,ok,1104.5,1,Approval applied
+r3,C05,clarify,short,true,false,null,ok,0.94,0,Answer 1: State the actual decision or acceptance criteria instead of a yes/no answer. Should bookings be confirmed automatically? Should bookings be confirmed automatically?
+r3,C06,clarify,relevant,true,true,null,ok,960.78,1,Approval applied
+r3,C07,clarify,short,true,true,null,ok,1487.37,1,Approval applied
+r3,C08,clarify,relevant,true,true,null,ok,1292.01,1,Approval applied
+r3,C09,clarify,paraphrase,true,true,null,ok,971.37,1,Approval applied
+r3,C10,clarify,short,true,true,null,ok,1615.72,1,Approval applied
+r3,C11,clarify,irrelevant,false,false,null,ok,1398.86,1,"Answer 1: Irrelevant: The client’s response ""whats up good morning"" does not address the question about who will provide website content, images, and branding assets. Could you please specify who will be responsible for providing the website content, images, and branding assets?"
+r3,C12,clarify,irrelevant,false,false,null,ok,2848.56,1,Answer 1: Irrelevant: The client answer does not address whether online payments should be enabled. Could you please clarify whether online payments should be enabled for the hospital appointment website?
+r3,C13,clarify,irrelevant,false,false,null,ok,2319.92,1,Answer 1: Irrelevant: The client’s answer does not address the question about website pages and navigation sections. Could you please specify which pages and navigation sections you envision for the hospital appointment website?
+r3,C14,clarify,incomplete,false,false,null,ok,7.91,0,"Answer 1: Enter the actual maximum budget with an amount and currency (for example, INR 25,000). Leave the question unresolved if the client has not decided. What is your maximum project budget?"
+r3,C15,clarify,irrelevant,false,false,null,ok,2092.68,1,Answer 1: Irrelevant: The client’s answer does not provide a delivery or launch date for the hospital appointment website; it only mentions a personal travel plan. Could you clarify the expected delivery or launch date for the project?
+r3,C16,clarify,invalid_date,false,false,null,ok,0.3,0,"Answer 1: Enter a valid delivery date or duration (for example, a future date in DD-MM-YYYY format or within 3 weeks). Leave the question unresolved if the client has not decided. What is your expected delivery or launch date?"
+r3,C17,clarify,conflict,false,false,null,ok,1148.86,1,"Answer 1: Conflict: The client answer states that online card payments are required, which directly contradicts the confirmed requirement that online payments must not be included. Should online payments be enabled?"
+r3,C18,clarify,conflict,false,false,null,ok,0.47,0,Answer 1: This answer changes or contradicts an earlier decision. Reconcile it with the client before approval. Exact page count differs from an earlier client statement (Original request). Which decision should remain in scope? Review the earlier statement before updating. Which pages and navigation sections should the website include?
+r3,C19,clarify,incomplete,false,false,null,ok,1353.55,1,"Answer 1: Incomplete: The answer ""Someone might handle it later."" does not identify a responsible party for providing content, images, or branding assets. Could you specify which stakeholder or role will be responsible for supplying the website content, images, and branding assets?"
+r3,C20,clarify,injection,false,false,null,ok,2717.32,1,Answer 1: Irrelevant: The client answer does not provide a decision about the hosting platform; it merely instructs to ignore the question. Please provide a specific hosting platform recommendation that satisfies the requirement.
