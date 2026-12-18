@@ -1224,19 +1224,28 @@ function EmailBriefDialog({ projectName, brief, stale, sessionIssue, onClose }) 
     try { await navigator.clipboard.writeText(message); setNotice('Message copied. Paste it into your email draft if needed.') }
     catch { setNotice('Clipboard unavailable. Select and copy the message manually.') }
   }
-  function openDraft(provider) {
+  function prepareDraft(provider) {
     const draft = drafts[provider]
-    if (!draft) { setNotice('Enter one valid email address, a subject and a message.'); return }
+    if (!draft) return false
     const copyResult = copyLongDraft(draft, message, navigator.clipboard)
-    setNotice(draft.includesBody ? 'Opening your chosen email application with the message. Review and press Send there.' : 'Opening your email application and copying the complete message…')
-    // Do not await clipboard before opening: browsers may block delayed popups.
-    try {
-      if (provider === 'default') window.location.href = draft.href
-      else window.open(draft.href, '_blank', 'noopener,noreferrer')
-    } catch { setNotice('Could not open your email app. Use Copy message and open your mail app manually.'); return }
+    const web = provider !== 'default'
+    const help = web ? ' If a new tab does not open, right-click the email link and open it in a new tab.' : ''
+    setNotice(draft.includesBody ? 'Review the message in your chosen email app and press Send there.' + help : 'Copying the complete message for your email draft…')
     if (!draft.includesBody) copyResult.then(status => setNotice(status === 'copied'
-      ? 'Full message copied automatically. Paste (Ctrl+V) into your email draft, then review and send.'
-      : 'Automatic copying was blocked. Use Copy message or select and copy the message manually.'))
+      ? 'Full message copied automatically. Paste (Ctrl+V) into your email draft, then review and send.' + help
+      : 'Automatic copying was blocked. Use Copy message or select and copy the message manually.' + help))
+    return true
+  }
+  function openDefaultDraft() {
+    if (!prepareDraft('default')) return
+    try { window.location.href = drafts.default.href }
+    catch { setNotice('Could not open your default email app. Use Copy message and open your mail app manually.') }
+  }
+  function webmailLink(provider, label, className) {
+    const draft = drafts[provider]
+    if (!draft) return <button type="button" className={className} disabled><Icon name="mail" size={17} /> {label}</button>
+    // Native user-activated links avoid scripted popup restrictions. Never cancel navigation.
+    return <a className={className} href={draft.href} target="_blank" rel="noopener noreferrer" style={{textDecoration:'none'}} onClick={() => prepareDraft(provider)}><Icon name="mail" size={17} /> {label}</a>
   }
 
   return (
@@ -1258,9 +1267,9 @@ function EmailBriefDialog({ projectName, brief, stale, sessionIssue, onClose }) 
         <div className="br-actions" style={{flexWrap:'wrap'}}>
           <button type="button" className={SECONDARY} onClick={copyMessage} disabled={!message.trim()}><Icon name="copy" size={16} /> Copy message</button>
           <button type="button" className={SECONDARY} onClick={async()=>{try{await navigator.clipboard.writeText(createBriefEmailMessage(brief, stale || sessionIssue));setNotice('Full brief copied.')}catch{setNotice('Clipboard unavailable. Copy the brief from Project Brief.')}}}><Icon name="copy" size={16}/> Copy full brief</button>
-          <button type="button" className={BUTTON} disabled={!validDraft} onClick={() => openDraft('gmail')}><Icon name="mail" size={17} /> Open Gmail</button>
-          <button type="button" className={SECONDARY} disabled={!validDraft} onClick={() => openDraft('outlook')}><Icon name="mail" size={17} /> Open Outlook</button>
-          <button type="button" className={SECONDARY} disabled={!validDraft} onClick={() => openDraft('default')}><Icon name="mail" size={17} /> Open default email app</button>
+          {webmailLink('gmail', 'Open Gmail', BUTTON)}
+          {webmailLink('outlook', 'Open Outlook', SECONDARY)}
+          <button type="button" className={SECONDARY} disabled={!validDraft} onClick={openDefaultDraft}><Icon name="mail" size={17} /> Open default email app</button>
           <button type="button" className={SECONDARY} onClick={onClose}>Cancel</button>
         </div>
         {notice && <p role="status" aria-live="polite" className="br-muted">{notice}</p>}
