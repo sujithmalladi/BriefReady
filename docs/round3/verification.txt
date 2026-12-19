@@ -240,8 +240,8 @@ Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 ce
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 config.json: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████| 1.09k/1.09k [00:00<00:00, 3.58kB/s]
 tokenizer.json: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████| 711k/711k [00:03<00:00, 190kB/s]
-onnx/model_quantized.onnx: downloading bytes: ██████████████████████████████████████████████████████████████████████████████████████| 25.8MB,  236kB/s  
-onnx/model_quantized.onnx: reconstructing file: 100%|██████████████████████████████████████████████████████████████████████| 27.0MB / 27.0MB, 1.86MB/s  
+onnx/model_quantized.onnx: downloading bytes: ██████████████████████████████████████████████████████████████████████████████████████| 25.8MB,  236kB/s
+onnx/model_quantized.onnx: reconstructing file: 100%|██████████████████████████████████████████████████████████████████████| 27.0MB / 27.0MB, 1.86MB/s
 {"verdict":"uncertain","method":"nli","reason":"NLI scores are inconclusive; human review required.","score":0.8432437200939848} seconds: 3.006
 {"verdict":"contradiction","method":"nli","reason":"Local NLI predicts contradiction; model scores are not calibrated guarantees.","score":0.9942339516201928} seconds: 0.007
 {"verdict":"contradiction","method":"nli","reason":"Local NLI predicts contradiction; model scores are not calibrated guarantees.","score":0.995326671031007} seconds: 0.008
