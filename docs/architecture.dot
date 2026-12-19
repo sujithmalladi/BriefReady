@@ -1,0 +1,25 @@
+digraph BriefReady {
+ graph [rankdir=TB,bgcolor="#ffffff",pad="0.25",nodesep="0.32",ranksep="0.50",fontname="DejaVu Sans",labelloc=t,label="BriefReady  |  System architecture",fontsize=22,fontcolor="#172033",splines=polyline];
+ node [shape=box,style="rounded,filled",fillcolor="#F5F4FF",color="#C8C3EC",fontname="DejaVu Sans",fontsize=11,fontcolor="#202B40",margin="0.18,0.13",penwidth=1.2];
+ edge [color="#7B83A1",arrowsize=.7,fontname="DejaVu Sans",fontsize=9,fontcolor="#526079"];
+ user [label="User / judge\nClient request, answers, approval",fillcolor="#E9EDFF",color="#8B8ED9"];
+ ui [label="React + Vite  |  Vercel\nWorkspace • visual review • editing • tab recovery",fillcolor="#E9EDFF",color="#8B8ED9"];
+ google [label="Google Identity\nID token sign-in",fillcolor="#F1F5F9",color="#CDD5DF"];
+ api [label="FastAPI  |  Render\nAccess checks • request validation • rate limits",fillcolor="#E9EDFF",color="#8B8ED9"];
+ auth [label="Workspace auth\nGoogle / email-password / demo"];
+ db [label="SQLite accounts\nSalted password hashes",shape=cylinder,fillcolor="#F1F5F9",color="#CDD5DF"];
+ session [label="In-memory sessions\nReports + approval history",shape=cylinder,fillcolor="#F1F5F9",color="#CDD5DF"];
+ extract [label="Requirement extraction\nAI-assisted or rule-only"];
+ providers [label="Groq / Gemini\nConfigured primary + fallback",fillcolor="#FFF6E9",color="#E7C89D"];
+ evidence [label="01  EvidenceGuard\nSource spans • deterministic checks\nOptional local NLI • abstention",fillcolor="#E9EDFF",color="#8B8ED9"];
+ scope [label="02  ScopeRadar\nGap detection • weighted readiness\nRisk priorities • blocker gates",fillcolor="#E9EDFF",color="#8B8ED9"];
+ clarify [label="03  ClarifyLoop\nContextual answer review\nHuman approval • history",fillcolor="#E9EDFF",color="#8B8ED9"];
+ brief [label="Brief + deliverable checklist\nRecompute from approved report",fillcolor="#E9EDFF",color="#8B8ED9"];
+ export [label="PDF / Markdown / TXT\nEmail compose links (user sends)",fillcolor="#F1F5F9",color="#CDD5DF"];
+ user -> ui; ui -> api [label="HTTPS / API"]; google -> ui [label="identity token"]; {rank=same; google; ui}
+ api -> auth; auth -> db; api -> session [dir=both]; {rank=same; auth;db;session}
+ api -> extract; extract -> providers [dir=both,label="AI mode"]; {rank=same; extract;providers}
+ extract -> evidence; evidence -> scope; scope -> clarify; clarify -> brief [label="approved state"];
+ clarify -> providers [style=dashed,label="AI review",constraint=false]; clarify -> scope [style=dashed,label="reassess",constraint=false];
+ brief -> export; brief -> ui [style=dashed,label="report response",constraint=false];
+}
